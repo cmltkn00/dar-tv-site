@@ -45,6 +45,7 @@ const T = {
     kicker: 'تطبيق لأجهزة Android TV',
     h1: 'شاشة البيت <span>لتلفازك</span>',
     lead: 'مواقيت الصلاة وتنبيه الأذان، والقرآن الكريم، والأذكار، وخلفيات جميلة للشاشة. يُدار بالريموت وحده، ويُقرأ من آخر الغرفة.',
+    tvNote: `على التلفاز: متصفح التلفاز لا يثبّت ملفات APK. استخدم تطبيق Downloader واكتب فيه <code dir="ltr">${SHORT}</code>`,
     apk: 'حمّل ملف APK', playSoon: 'قريبًا على Google Play', playGo: 'احصل عليه من Google Play',
     facts: [['60', 'قارئًا للقرآن الكريم'], ['0', 'حسابات أو إعلانات'], ['8', 'طرق لحساب المواقيت']],
     heroAlt: 'الشاشة الرئيسية لتطبيق دار على التلفاز: الساعة ومواقيت الصلاة وصف التطبيقات',
@@ -112,6 +113,7 @@ const T = {
     kicker: 'An app for Android TV',
     h1: 'The home screen <span>for your TV</span>',
     lead: 'Prayer times and adhan alerts, the Holy Quran, adhkar and beautiful screen backgrounds. Run with the remote alone, and readable from across the room.',
+    tvNote: `On the TV: the TV\u2019s browser can\u2019t install APK files. Use the Downloader app and type in it <code dir="ltr">${SHORT}</code>`,
     apk: 'Download the APK', playSoon: 'Coming to Google Play', playGo: 'Get it on Google Play',
     facts: [['60', 'Quran reciters'], ['0', 'accounts or ads'], ['8', 'prayer time methods']],
     heroAlt: 'Dar’s home screen on a TV: the clock, prayer times and the apps row',
@@ -263,6 +265,7 @@ ${header(t, a, a + (lang === 'ar' ? '' : 'en/'))}
           <a class="btn main" href="${APK}">${icon('down')}<span>${t.apk}</span></a>
           ${playBtn(t)}
         </div>
+        <p class="tvnote">${icon('tv')}<span>${t.tvNote}</span></p>
         <dl class="facts">${t.facts.map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join('')}</dl>
       </div>
       <div class="hero-media">
@@ -295,6 +298,7 @@ ${tour}
         <a class="btn main" href="${APK}">${icon('down')}<span>${t.apk}</span></a>
         ${playBtn(t)}
       </div>
+      <p class="tvnote on-light">${icon('tv')}<span>${t.tvNote}</span></p>
       <p class="note">${t.insNote}</p>
     </div>
   </section>
