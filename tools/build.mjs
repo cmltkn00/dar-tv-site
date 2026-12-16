@@ -55,7 +55,7 @@ const T = {
     tourK: 'جولة في التطبيق',
     tour: [
       { id: 'prayer', img: 'tv-settings', k: 'مواقيت الصلاة', h: 'الصلاة القادمة أمام عينك، والأذان لا يفوتك',
-        p: 'تُحسب المواقيت داخل التلفاز لأي مدينة في العالم، فتعمل بلا إنترنت. عدّ تنازلي للصلاة القادمة، وتنبيه قبل الأذان بالمدة التي تختارها، وشريط «حان الآن وقت الأذان».',
+        p: 'في مدن السعودية تُعرض مواقيت تقويم أم القرى الرسمي كما هي، ويحفظها التلفاز لسنة كاملة. وفي بقية مدن العالم تُحسب داخل التلفاز، فتعمل بلا إنترنت. عدّ تنازلي للصلاة القادمة، وتنبيه قبل الأذان بالمدة التي تختارها، وشريط «حان الآن وقت الأذان».',
         li: ['أم القرى، ورابطة العالم الإسلامي، والهيئة المصرية، والكويت، وقطر، ودبي، وكراتشي، وأمريكا الشمالية', 'العصر على مذهب الجمهور أو الحنفي، وتعديل يدوي بالدقائق', 'التاريخ الهجري بجانب الميلادي'],
         alt: 'إعدادات طريقة الحساب في دار: أم القرى وحساب العصر والتعديل اليدوي ومواقيت اليوم' },
       { id: 'quran', img: 'tv-quran', k: 'القرآن الكريم', h: 'المصحف كاملًا بأصوات ستين قارئًا وقراءة',
@@ -95,8 +95,8 @@ const T = {
     rem: [['الأسهم', 'التنقل بين الأزرار والعناصر'], ['OK', 'الاختيار والفتح'], ['رجوع', 'إغلاق أي صفحة والعودة للشاشة الرئيسية'], ['تشغيل/إيقاف', 'إيقاف التلاوة ومتابعتها من أي مكان'], ['التالي / السابق', 'السورة التالية أو السابقة']],
     faqK: 'أسئلة شائعة', faqH: 'قبل أن تسأل',
     faq: [
-      ['هل يحتاج التطبيق إلى إنترنت؟', 'المواقيت والأذكار تعمل بدونه. الاستماع إلى القرآن ودرجة الحرارة والقنوات تحتاج اتصالًا.'],
-      ['المواقيت تختلف دقيقة أو دقيقتين عن تقويم المسجد', 'اختر طريقة الحساب المعتمدة في بلدك، ثم استخدم «تعديل يدوي بالدقائق» في الإعدادات ← طريقة الحساب.'],
+      ['هل يحتاج التطبيق إلى إنترنت؟', 'المواقيت والأذكار تعمل بدونه، وفي السعودية يلزم اتصال مرة في السنة لجلب تقويم أم القرى الرسمي. الاستماع إلى القرآن ودرجة الحرارة والقنوات تحتاج اتصالًا.'],
+      ['المواقيت تختلف دقيقة أو دقيقتين عن تقويم المسجد', 'في السعودية تأتي المواقيت من تقويم أم القرى الرسمي نفسه بعد أول اتصال بالإنترنت. وفي غيرها اختر طريقة الحساب المعتمدة في بلدك، ثم استخدم «تعديل يدوي بالدقائق» في الإعدادات ← طريقة الحساب.'],
       ['الجوال لا يفتح صفحة الإرسال', 'تأكد أن الجوال والتلفاز على شبكة Wi-Fi نفسها، وأن الجوال ليس على بيانات الجوال.'],
       ['ظهرت رسالة «تعذّر تشغيل السورة»', 'تأكد من اتصال التلفاز بالإنترنت، أو جرّب قارئًا آخر؛ السور غير المتوفرة بصوت قارئ تظهر باهتة.'],
       ['هل يعمل على الجوال أو التابلت؟', 'لا، «دار» مصمم لشاشة التلفاز والريموت. الجوال يُستخدم فقط للإرسال إلى التلفاز.'],
@@ -123,7 +123,7 @@ const T = {
     tourK: 'A tour of the app',
     tour: [
       { id: 'prayer', img: 'tv-settings', k: 'Prayer times', h: 'The next prayer in view, and never a missed adhan',
-        p: 'Times are calculated on the TV for any city in the world, so they work offline. A countdown to the next prayer, an alert before the adhan as early as you choose, and an “It’s time for the adhan” banner.',
+        p: 'In Saudi cities the times are the official Umm al-Qura calendar’s own, kept on the TV for a whole year. Anywhere else in the world they are calculated on the TV, so they work offline. A countdown to the next prayer, an alert before the adhan as early as you choose, and an “It’s time for the adhan” banner.',
         li: ['Umm al-Qura, Muslim World League, Egyptian, Kuwait, Qatar, Dubai, Karachi and ISNA', 'Asr by the majority or Hanafi school, with a manual adjustment in minutes', 'The Hijri date beside the Gregorian one'],
         alt: 'Dar\u2019s calculation settings: the method, Asr, the manual adjustment and today\u2019s times' },
       { id: 'quran', img: 'tv-quran', k: 'The Holy Quran', h: 'The whole Quran in sixty reciters’ voices',
@@ -163,8 +163,8 @@ const T = {
     rem: [['Arrows', 'Move between buttons and items'], ['OK', 'Select and open'], ['Back', 'Close any page and return home'], ['Play/Pause', 'Pause and resume the recitation from anywhere'], ['Next / Previous', 'The next or previous surah']],
     faqK: 'FAQ', faqH: 'Before you ask',
     faq: [
-      ['Does the app need the internet?', 'Prayer times and adhkar work offline. The Quran, the temperature and channels need a connection.'],
-      ['The times differ by a minute or two from my mosque’s calendar', 'Choose your country’s method, then use “Manual adjustment in minutes” in Settings → Calculation.'],
+      ['Does the app need the internet?', 'Prayer times and adhkar work offline; in Saudi Arabia a connection once a year fetches the official Umm al-Qura calendar. The Quran, the temperature and channels need a connection.'],
+      ['The times differ by a minute or two from my mosque’s calendar', 'In Saudi Arabia the times come from the official Umm al-Qura calendar itself after the first internet connection. Elsewhere, choose your country’s method, then use “Manual adjustment in minutes” in Settings → Calculation.'],
       ['My phone won’t open the send page', 'Make sure the phone and the TV are on the same Wi-Fi, and that the phone isn’t on mobile data.'],
       ['I see “Couldn’t play the surah”', 'Check the TV’s internet connection, or try another reciter; surahs a reciter lacks are shown dimmed.'],
       ['Does it work on phones or tablets?', 'No, Dar is made for the TV screen and the remote. The phone is only used to send things to the TV.'],
@@ -357,6 +357,7 @@ const PRIV = {
 <h2>ما يتصل بالإنترنت</h2>
 <ul>
   <li><b>درجة الحرارة:</b> يرسل التلفاز إحداثيات المدينة المختارة (لا موقع الجهاز) إلى خدمة الطقس Open-Meteo لعرض درجة الحرارة الحالية. يمكن إيقاف ذلك من الإعدادات.</li>
+  <li><b>مواقيت الصلاة في السعودية:</b> يرسل التلفاز إحداثيات المدينة المختارة (لا موقع الجهاز) إلى خادم تقويم أم القرى الرسمي التابع لمدينة الملك عبدالعزيز للعلوم والتقنية، مرة واحدة في السنة، ليجلب مواقيت السنة ويحفظها.</li>
   <li><b>القرآن الكريم:</b> تُشغَّل التلاوات من خوادم mp3quran.net.</li>
   <li><b>القنوات ومقاطع يوتيوب:</b> إن اخترت قناة من الإنترنت أو مقطع يوتيوب، يُشغَّل من مصدره، ويوتيوب عبر مشغّله الرسمي (youtube-nocookie.com).</li>
 </ul>
@@ -387,6 +388,7 @@ const PRIV = {
 <h2>What reaches the internet</h2>
 <ul>
   <li><b>Temperature:</b> the TV sends the coordinates of the chosen city (not the device's location) to the Open-Meteo weather service to show the current temperature. This can be turned off in the settings.</li>
+  <li><b>Prayer times in Saudi Arabia:</b> once a year, the TV sends the coordinates of the chosen city (not the device's location) to the server of the official Umm al-Qura calendar, run by King Abdulaziz City for Science and Technology (KACST), to fetch the year's times and keep them.</li>
   <li><b>The Holy Quran:</b> recitations are played from mp3quran.net's servers.</li>
   <li><b>Channels and YouTube videos:</b> if you choose an internet channel or a YouTube video, it plays from its source, and YouTube through its official player (youtube-nocookie.com).</li>
 </ul>
