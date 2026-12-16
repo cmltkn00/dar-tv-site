@@ -10,4 +10,5 @@ The public site of the Dar Android TV app (the app's code is in cmltkn00/dar-tv)
 - The Downloader code `4261582` (`CODE` in `tools/build.mjs`, made on go.aftvnews.com) points to
   `releases/latest/download/dar-tv.apk`, so every new release named `dar-tv.apk` keeps working with it.
 - When the app is on Google Play, set `PLAY` in `tools/build.mjs` to its link.
-- No analytics, cookies or third-party scripts on the site.
+- No analytics, cookies or third-party scripts on the site. Every page carries the CSP meta from `SEC` in
+  `tools/build.mjs` (no scripts at all, nothing from other sites); keep new pages inside it.

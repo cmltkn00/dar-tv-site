@@ -12,6 +12,8 @@ const SHORT = 'cmltkn00.github.io/dar-tv-site/apk';
 const CODE = '4261582'; // the Downloader code (AFTVnews URL shortener, aftv.news/4261582) → releases/latest/download/dar-tv.apk
 const MAIL = 'dar.tv.app@gmail.com';
 const PLAY = ''; // the Google Play link, once the app is published there
+const CSP = "default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'";   // no scripts, nothing from other sites
+const SEC = `<meta http-equiv="Content-Security-Policy" content="${CSP}">\n<meta name="referrer" content="strict-origin-when-cross-origin">`;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -182,6 +184,7 @@ function head(t, { title, desc, url, lang, alt, depth }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+${SEC}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="theme-color" content="#002868">
@@ -432,10 +435,12 @@ function apk() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dar-tv.apk</title>
 <meta name="robots" content="noindex">
+${SEC}
+<link rel="stylesheet" href="../assets/site.css">
 <meta http-equiv="refresh" content="0; url=${APK}">
 <link rel="canonical" href="${APK}">
 </head>
-<body style="font-family:system-ui,sans-serif;text-align:center;padding:48px 16px">
+<body class="doc center">
 <p>جارٍ تنزيل «دار»… <a href="${APK}">dar-tv.apk</a></p>
 <p lang="en" dir="ltr">Downloading Dar… <a href="${APK}">dar-tv.apk</a></p>
 </body>
