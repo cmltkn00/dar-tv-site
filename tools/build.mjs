@@ -1,0 +1,464 @@
+// Builds the site's pages from the strings below: index.html (Arabic), en/index.html (English),
+// privacy/index.html (both languages), apk/index.html (a short link to the APK) and 404.html.
+// Run: node tools/build.mjs   — and commit the generated pages with the change.
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = 'https://cmltkn00.github.io/dar-tv-site/';
+const APK = 'https://github.com/cmltkn00/dar-tv-site/releases/latest/download/dar-tv.apk';
+const SHORT = 'cmltkn00.github.io/dar-tv-site/apk';
+const MAIL = 'dar.tv.app@gmail.com';
+const PLAY = ''; // the Google Play link, once the app is published there
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// Line icons, 24×24, drawn with currentColor.
+const ICON = {
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+  temp: '<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  tv: '<rect x="2" y="6" width="20" height="14" rx="2"/><path d="m8 2 4 4 4-4"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  down: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+  play: '<path d="M5 3.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.8l-14-8.5A1 1 0 0 0 5 3.5z"/>',
+  usb: '<path d="M12 2v14M9 5l3-3 3 3M7 10v3l5 3 5-3v-4"/><circle cx="12" cy="19" r="2.5"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+};
+const icon = (n, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+
+const T = {
+  ar: {
+    dir: 'rtl', path: '', other: 'en/', otherL: 'English', otherLang: 'en',
+    title: 'دار – شاشة البيت لتلفازك | مواقيت الصلاة والقرآن الكريم على Android TV',
+    desc: 'تطبيق «دار» لأجهزة Android TV: الساعة والتاريخ الهجري، ومواقيت الصلاة وتنبيه الأذان، والاستماع إلى القرآن الكريم بأصوات 60 قارئًا، والأذكار، وخلفيات الشاشة. بلا حساب ولا إعلانات.',
+    skip: 'تخطَّ إلى المحتوى',
+    nav: [['tour', 'المزايا'], ['install', 'التثبيت'], ['remote', 'الريموت'], ['faq', 'الأسئلة'], ['privacy/', 'الخصوصية']],
+    kicker: 'تطبيق لأجهزة Android TV',
+    h1: 'شاشة البيت <span>لتلفازك</span>',
+    lead: 'مواقيت الصلاة وتنبيه الأذان، والقرآن الكريم، والأذكار، وخلفيات جميلة للشاشة. يُدار بالريموت وحده، ويُقرأ من آخر الغرفة.',
+    apk: 'حمّل ملف APK', playSoon: 'قريبًا على Google Play', playGo: 'احصل عليه من Google Play',
+    facts: [['60', 'قارئًا للقرآن الكريم'], ['0', 'حسابات أو إعلانات'], ['8', 'طرق لحساب المواقيت']],
+    heroAlt: 'الشاشة الرئيسية لتطبيق دار على التلفاز: الساعة ومواقيت الصلاة وصف التطبيقات',
+    tourK: 'جولة في التطبيق',
+    tour: [
+      { id: 'prayer', img: 'tv-settings', k: 'مواقيت الصلاة', h: 'الصلاة القادمة أمام عينك، والأذان لا يفوتك',
+        p: 'تُحسب المواقيت داخل التلفاز لأي مدينة في العالم، فتعمل بلا إنترنت. عدّ تنازلي للصلاة القادمة، وتنبيه قبل الأذان بالمدة التي تختارها، وشريط «حان الآن وقت الأذان».',
+        li: ['أم القرى، ورابطة العالم الإسلامي، والهيئة المصرية، والكويت، وقطر، ودبي، وكراتشي، وأمريكا الشمالية', 'العصر على مذهب الجمهور أو الحنفي، وتعديل يدوي بالدقائق', 'التاريخ الهجري بجانب الميلادي'],
+        alt: 'إعدادات طريقة الحساب في دار: أم القرى وحساب العصر والتعديل اليدوي ومواقيت اليوم' },
+      { id: 'quran', img: 'tv-quran', k: 'القرآن الكريم', h: 'المصحف كاملًا بأصوات ستين قارئًا وقراءة',
+        p: 'اختر القارئ ثم السورة. تستمر التلاوة وأنت في الشاشة الرئيسية، وتتوقف عند الأذان ثم تكمل وحدها. أئمة الحرمين وكبار قرّاء مصر، والمصحف المجوّد والمعلّم.',
+        li: ['متابعة السور تلقائيًا، أو تكرار السورة', 'أزرار التشغيل في الريموت تعمل من أي شاشة', 'تغيير القارئ يُكمل السورة نفسها بصوته'],
+        alt: 'صفحة الاستماع إلى القرآن الكريم: قائمة القرّاء وشبكة السور' },
+      { id: 'wall', img: 'tv-wall', k: 'لوحة الجدار', h: 'حين يُترك التلفاز، تصير شاشته لوحة',
+        p: 'صورة طبيعية تختارها، أو مناظر تتبدل، أو صور عائلتك من الجوال، مع الساعة في الزاوية. ويمكن جعل «دار» شاشة التوقف في التلفاز.',
+        li: ['يبدأ وضع اللوحة وحده بعد المدة التي تحددها', 'أي زر في الريموت يعيد الشاشة الرئيسية'],
+        alt: 'وضع اللوحة: منظر طبيعي يملأ الشاشة والساعة في الزاوية' },
+      { id: 'phone', img: 'tv-from-phone', phone: 'phone-1', k: 'من الجوال', h: 'امسح الرمز، وأرسل للتلفاز من جوالك',
+        p: 'صور للوحة الجدار، ورسالة تظهر على الشاشة، وأذكار، ورابط مقطع يوتيوب. كل ذلك يمرّ داخل شبكة البيت مباشرة إلى التلفاز برمز ربط من أربعة أرقام، ولا يُرفع إلى أي خادم.',
+        li: ['لا تطبيق على الجوال: تكفي الكاميرا والمتصفح', 'الجوال والتلفاز على شبكة Wi-Fi نفسها'],
+        alt: 'شاشة الربط بالجوال: رمز QR ورمز من أربعة أرقام', phoneAlt: 'صفحة الإرسال على الجوال' },
+      { id: 'look', img: 'tv-home-day', k: 'كما تحب', h: 'ليل دار، نهار دار، وما يظهر بجانب الساعة',
+        p: 'بجانب الساعة: المواقيت، أو صور تتبدل، أو قناة، أو مقطع يوتيوب. صف لتطبيقاتك المفضلة يفتحها الريموت مباشرة، وتبديل تلقائي بين الفاتح والداكن عند الشروق والمغرب.',
+        li: ['خلفية بلون القالب أو بصورة', 'درجة الحرارة الحالية لمدينتك', 'العربية والإنجليزية'],
+        alt: 'قالب نهار دار الفاتح للشاشة الرئيسية' },
+    ],
+    moreH: 'وأشياء صغيرة تصنع الفرق',
+    more: [
+      ['sun', 'أذكار في وقتها', 'الصباح والمساء وبعد الصلاة وقبل النوم، وأذكارك أنت من الجوال.'],
+      ['temp', 'درجة الحرارة', 'الحالية لمدينتك، ويمكن إخفاؤها.'],
+      ['grid', 'صف التطبيقات', 'ثبّت ما تستخدمه كثيرًا، وزر لقنوات التلفاز.'],
+      ['moon', 'شاشة توقف', 'اجعل «دار» شاشة التوقف حين يُترك التلفاز.'],
+      ['tv', 'قناة بجانب الساعة', 'رابط بث تكتبه، أو مدخل من مداخل التلفاز.'],
+      ['shield', 'بلا حساب ولا إعلانات', 'صورك ورسائلك تبقى في التلفاز.'],
+    ],
+    insK: 'التثبيت', insH: 'ثلاث طرق لتثبيت «دار»',
+    ins: [
+      ['play', 'من Google Play', 'ابحث عن «دار» في متجر التلفاز وثبّته. <b>قريبًا.</b>'],
+      ['link', 'بتطبيق Downloader', `ثبّت Downloader من متجر التلفاز، واسمح له بالتثبيت من مصادر غير معروفة، ثم اكتب فيه:<code dir="ltr">${SHORT}</code>`],
+      ['usb', 'بذاكرة USB', 'حمّل <b>dar-tv.apk</b> من الزر أدناه، وانسخه إلى ذاكرة USB، ثم افتحه من مدير الملفات في التلفاز.'],
+    ],
+    insNote: 'بعد التثبيت افتح «دار» من قائمة التطبيقات، واختر مدينتك من الإعدادات ← الموقع. يعمل على Android TV وGoogle TV من الإصدار 7.0 فما فوق.',
+    remK: 'الريموت', remH: 'كل شيء بخمسة أزرار',
+    rem: [['الأسهم', 'التنقل بين الأزرار والعناصر'], ['OK', 'الاختيار والفتح'], ['رجوع', 'إغلاق أي صفحة والعودة للشاشة الرئيسية'], ['تشغيل/إيقاف', 'إيقاف التلاوة ومتابعتها من أي مكان'], ['التالي / السابق', 'السورة التالية أو السابقة']],
+    faqK: 'أسئلة شائعة', faqH: 'قبل أن تسأل',
+    faq: [
+      ['هل يحتاج التطبيق إلى إنترنت؟', 'المواقيت والأذكار تعمل بدونه. الاستماع إلى القرآن ودرجة الحرارة والقنوات تحتاج اتصالًا.'],
+      ['المواقيت تختلف دقيقة أو دقيقتين عن تقويم المسجد', 'اختر طريقة الحساب المعتمدة في بلدك، ثم استخدم «تعديل يدوي بالدقائق» في الإعدادات ← طريقة الحساب.'],
+      ['الجوال لا يفتح صفحة الإرسال', 'تأكد أن الجوال والتلفاز على شبكة Wi-Fi نفسها، وأن الجوال ليس على بيانات الجوال.'],
+      ['ظهرت رسالة «تعذّر تشغيل السورة»', 'تأكد من اتصال التلفاز بالإنترنت، أو جرّب قارئًا آخر؛ السور غير المتوفرة بصوت قارئ تظهر باهتة.'],
+      ['هل يعمل على الجوال أو التابلت؟', 'لا، «دار» مصمم لشاشة التلفاز والريموت. الجوال يُستخدم فقط للإرسال إلى التلفاز.'],
+      ['هل يجمع التطبيق بياناتي؟', 'لا. لا حساب ولا إعلانات ولا أدوات تتبّع، وما ترسله من الجوال يبقى في التلفاز. التفاصيل في سياسة الخصوصية.'],
+    ],
+    conK: 'تواصل معنا', conH: 'سؤال، أو اقتراح، أو مشكلة؟', conP: 'اكتب لنا، ونرد عليك في أقرب وقت.',
+    privL: 'سياسة الخصوصية', rights: '© 2026 دار. جميع الحقوق محفوظة.',
+    privT: 'سياسة الخصوصية – دار', back: 'العودة إلى الموقع',
+    nf: 'هذه الصفحة غير موجودة.', home: 'الصفحة الرئيسية',
+  },
+  en: {
+    dir: 'ltr', path: '../', other: '', otherL: 'العربية', otherLang: 'ar',
+    title: 'Dar – the home screen for your TV | Prayer times and the Holy Quran on Android TV',
+    desc: 'Dar for Android TV: the clock and Hijri date, prayer times and adhan alerts, the Holy Quran in 60 reciters’ voices, adhkar and screen backgrounds. No account, no ads.',
+    skip: 'Skip to content',
+    nav: [['tour', 'Features'], ['install', 'Install'], ['remote', 'Remote'], ['faq', 'FAQ'], ['privacy/', 'Privacy']],
+    kicker: 'An app for Android TV',
+    h1: 'The home screen <span>for your TV</span>',
+    lead: 'Prayer times and adhan alerts, the Holy Quran, adhkar and beautiful screen backgrounds. Run with the remote alone, and readable from across the room.',
+    apk: 'Download the APK', playSoon: 'Coming to Google Play', playGo: 'Get it on Google Play',
+    facts: [['60', 'Quran reciters'], ['0', 'accounts or ads'], ['8', 'prayer time methods']],
+    heroAlt: 'Dar’s home screen on a TV: the clock, prayer times and the apps row',
+    tourK: 'A tour of the app',
+    tour: [
+      { id: 'prayer', img: 'tv-settings', k: 'Prayer times', h: 'The next prayer in view, and never a missed adhan',
+        p: 'Times are calculated on the TV for any city in the world, so they work offline. A countdown to the next prayer, an alert before the adhan as early as you choose, and an “It’s time for the adhan” banner.',
+        li: ['Umm al-Qura, Muslim World League, Egyptian, Kuwait, Qatar, Dubai, Karachi and ISNA', 'Asr by the majority or Hanafi school, with a manual adjustment in minutes', 'The Hijri date beside the Gregorian one'],
+        alt: 'Dar\u2019s calculation settings: the method, Asr, the manual adjustment and today\u2019s times' },
+      { id: 'quran', img: 'tv-quran', k: 'The Holy Quran', h: 'The whole Quran in sixty reciters’ voices',
+        p: 'Pick a reciter, then a surah. The recitation keeps playing on the home screen, pauses for the adhan and carries on by itself. The imams of the two Holy Mosques, the great reciters of Egypt, the Mujawwad and the teaching Mushaf.',
+        li: ['Continue to the next surah, or repeat the surah', 'The remote’s play keys work from any screen', 'Changing the reciter carries on the same surah in their voice'],
+        alt: 'The Quran page: the reciters list and the surah grid' },
+      { id: 'wall', img: 'tv-wall', k: 'Wall art', h: 'When the TV sits idle, its screen becomes a painting',
+        p: 'A landscape you choose, a rotating set of scenes, or your family’s photos sent from a phone, with the clock in the corner. Dar can also be the TV’s screensaver.',
+        li: ['Wall mode starts by itself after the delay you set', 'Any remote key brings back the home screen'],
+        alt: 'Wall mode: a landscape fills the screen with the clock in the corner' },
+      { id: 'phone', img: 'tv-from-phone', phone: 'phone-1', k: 'From your phone', h: 'Scan the code, and send to the TV from your phone',
+        p: 'Photos for the wall, a note shown on screen, adhkar and a YouTube link. All of it goes straight to the TV inside your home network with a four-digit pairing code, and is never uploaded to any server.',
+        li: ['No phone app: the camera and the browser are enough', 'The phone and the TV on the same Wi-Fi'],
+        alt: 'The phone pairing screen: a QR code and a four-digit code', phoneAlt: 'The send page on a phone' },
+      { id: 'look', img: 'tv-home-day', k: 'Your way', h: 'Dar Night, Dar Day, and what sits beside the clock',
+        p: 'Beside the clock: the prayer times, rotating photos, a channel or a YouTube video. A row of your favourite apps that the remote opens directly, and an automatic switch between light and dark at sunrise and sunset.',
+        li: ['A background in the theme’s colour or a photo', 'The current temperature in your city', 'Arabic and English'],
+        alt: 'The light Dar Day theme of the home screen' },
+    ],
+    moreH: 'And the small things that make the difference',
+    more: [
+      ['sun', 'Adhkar on time', 'Morning, evening, after prayer and before sleep, plus your own from the phone.'],
+      ['temp', 'Temperature', 'The current reading for your city, and it can be hidden.'],
+      ['grid', 'Apps row', 'Pin what you use most, plus a key for the TV’s channels.'],
+      ['moon', 'Screensaver', 'Make Dar the screensaver when the TV sits idle.'],
+      ['tv', 'A channel beside the clock', 'A stream link you type, or one of the TV’s inputs.'],
+      ['shield', 'No account, no ads', 'Your photos and notes stay on the TV.'],
+    ],
+    insK: 'Install', insH: 'Three ways to install Dar',
+    ins: [
+      ['play', 'From Google Play', 'Search for “Dar” in the TV’s store and install it. <b>Coming soon.</b>'],
+      ['link', 'With the Downloader app', `Install Downloader from the TV’s store, allow it to install unknown apps, then type in it:<code dir="ltr">${SHORT}</code>`],
+      ['usb', 'With a USB stick', 'Download <b>dar-tv.apk</b> with the button below, copy it to a USB stick, then open it from the TV’s file manager.'],
+    ],
+    insNote: 'After installing, open Dar from the apps list and choose your city in Settings → Location. It runs on Android TV and Google TV 7.0 and later.',
+    remK: 'The remote', remH: 'Everything with five keys',
+    rem: [['Arrows', 'Move between buttons and items'], ['OK', 'Select and open'], ['Back', 'Close any page and return home'], ['Play/Pause', 'Pause and resume the recitation from anywhere'], ['Next / Previous', 'The next or previous surah']],
+    faqK: 'FAQ', faqH: 'Before you ask',
+    faq: [
+      ['Does the app need the internet?', 'Prayer times and adhkar work offline. The Quran, the temperature and channels need a connection.'],
+      ['The times differ by a minute or two from my mosque’s calendar', 'Choose your country’s method, then use “Manual adjustment in minutes” in Settings → Calculation.'],
+      ['My phone won’t open the send page', 'Make sure the phone and the TV are on the same Wi-Fi, and that the phone isn’t on mobile data.'],
+      ['I see “Couldn’t play the surah”', 'Check the TV’s internet connection, or try another reciter; surahs a reciter lacks are shown dimmed.'],
+      ['Does it work on phones or tablets?', 'No, Dar is made for the TV screen and the remote. The phone is only used to send things to the TV.'],
+      ['Does the app collect my data?', 'No. No account, no ads, no tracking, and what you send from the phone stays on the TV. The details are in the privacy policy.'],
+    ],
+    conK: 'Contact', conH: 'A question, an idea or a problem?', conP: 'Write to us and we’ll get back to you soon.',
+    privL: 'Privacy policy', rights: '© 2026 Dar. All rights reserved.',
+    privT: 'Privacy Policy – Dar', back: 'Back to the site',
+    nf: 'This page doesn’t exist.', home: 'Home page',
+  },
+};
+
+function head(t, { title, desc, url, lang, alt, depth }) {
+  const a = depth;
+  return `<!doctype html>
+<html lang="${lang}" dir="${t.dir}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="theme-color" content="#002868">
+<link rel="canonical" href="${url}">
+${alt || ''}<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}assets/img/share-${lang}.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="${a}assets/img/favicon.png">
+<link rel="apple-touch-icon" href="${a}assets/img/apple-touch-icon.png">
+<link rel="preload" href="${a}assets/fonts/readex-pro-${lang === 'ar' ? 'arabic' : 'latin'}-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${a}assets/site.css">
+</head>`;
+}
+
+function header(t, a, home) {
+  const lnk = (h) => (h.endsWith('/') ? `${a}${h}` : `${home}#${h}`);
+  return `<a class="skip" href="#main">${t.skip}</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="${home}" aria-label="${t === T.ar ? 'دار – الصفحة الرئيسية' : 'Dar – home'}"><img src="${a}assets/img/logo.png" alt="" width="40" height="45"></a>
+    <nav class="nav" aria-label="${t === T.ar ? 'أقسام الموقع' : 'Site sections'}">
+      ${t.nav.map(([h, l]) => `<a href="${lnk(h)}">${l}</a>`).join('\n      ')}
+    </nav>
+    <a class="lang" href="${a}${t.other}" hreflang="${t.otherLang}" lang="${t.otherLang}">${t.otherL}</a>
+  </div>
+</header>`;
+}
+
+function footer(t, a) {
+  return `<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="${a}assets/img/logo-light.png" alt="${t === T.ar ? 'دار' : 'Dar'}" width="56" height="63">
+    <p><a href="mailto:${MAIL}">${MAIL}</a> · <a href="${a}privacy/">${t.privL}</a> · <a href="${a}${t.other}" lang="${t.otherLang}">${t.otherL}</a></p>
+    <p class="small">${t.rights}</p>
+  </div>
+</footer>`;
+}
+
+const playBtn = (t) => PLAY
+  ? `<a class="btn ghost" href="${PLAY}">${icon('play')}<span>${t.playGo}</span></a>`
+  : `<span class="btn ghost soon" aria-disabled="true">${icon('play')}<span>${t.playSoon}</span></span>`;
+
+function page(lang) {
+  const t = T[lang];
+  const a = t.path;
+  const url = SITE + (lang === 'ar' ? '' : 'en/');
+  const alt = `<link rel="alternate" hreflang="ar" href="${SITE}">
+<link rel="alternate" hreflang="en" href="${SITE}en/">
+<link rel="alternate" hreflang="x-default" href="${SITE}">
+`;
+  const img = (n, w, h) => `${a}assets/img/${n}-${lang}.webp`;
+  const tour = t.tour.map((s, i) => `
+  <section class="feat${i % 2 ? ' flip' : ''}" id="${s.id}" aria-labelledby="h-${s.id}">
+    <div class="wrap feat-in">
+      <div class="feat-txt">
+        <p class="kicker">${s.k}</p>
+        <h2 id="h-${s.id}">${s.h}</h2>
+        <p>${s.p}</p>
+        <ul class="ticks">${s.li.map((x) => `<li>${x}</li>`).join('')}</ul>
+      </div>
+      <figure class="feat-media${s.phone ? ' has-phone' : ''}">
+        <div class="tv"><img src="${img(s.img)}" alt="${esc(s.alt)}" width="1600" height="900" loading="lazy" decoding="async"></div>
+        ${s.phone ? `<div class="phone"><img src="${img(s.phone)}" alt="${esc(s.phoneAlt)}" width="540" height="960" loading="lazy" decoding="async"></div>` : ''}
+      </figure>
+    </div>
+  </section>`).join('');
+
+  return `${head(t, { title: t.title, desc: t.desc, url, lang, alt, depth: a })}
+<body>
+${header(t, a, a + (lang === 'ar' ? '' : 'en/'))}
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap hero-in">
+      <div class="hero-txt">
+        <p class="kicker light">${t.kicker}</p>
+        <h1 id="h1">${t.h1}</h1>
+        <p class="lead">${t.lead}</p>
+        <div class="cta">
+          <a class="btn main" href="${APK}">${icon('down')}<span>${t.apk}</span></a>
+          ${playBtn(t)}
+        </div>
+        <dl class="facts">${t.facts.map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join('')}</dl>
+      </div>
+      <div class="hero-media">
+        <div class="tv big"><img src="${img('tv-home')}" alt="${esc(t.heroAlt)}" width="1600" height="900" fetchpriority="high"></div>
+        <div class="stand" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tour-head wrap" id="tour"><p class="kicker">${t.tourK}</p></div>
+${tour}
+
+  <section class="more" aria-labelledby="h-more">
+    <div class="wrap">
+      <h2 id="h-more">${t.moreH}</h2>
+      <ul class="cards">${t.more.map(([ic, h, p]) => `
+        <li class="card">${icon(ic, 'ic big')}<h3>${h}</h3><p>${p}</p></li>`).join('')}
+      </ul>
+    </div>
+  </section>
+
+  <section class="install" id="install" aria-labelledby="h-ins">
+    <div class="wrap">
+      <p class="kicker">${t.insK}</p>
+      <h2 id="h-ins">${t.insH}</h2>
+      <ol class="ways">${t.ins.map(([ic, h, p], i) => `
+        <li class="way"><span class="num">${i + 1}</span>${icon(ic, 'ic big')}<h3>${h}</h3><p>${p}</p></li>`).join('')}
+      </ol>
+      <div class="cta center">
+        <a class="btn main" href="${APK}">${icon('down')}<span>${t.apk}</span></a>
+        ${playBtn(t)}
+      </div>
+      <p class="note">${t.insNote}</p>
+    </div>
+  </section>
+
+  <section class="remote" id="remote" aria-labelledby="h-rem">
+    <div class="wrap remote-in">
+      <div>
+        <p class="kicker light">${t.remK}</p>
+        <h2 id="h-rem">${t.remH}</h2>
+      </div>
+      <dl class="keys">${t.rem.map(([k, v]) => `<div><dt><kbd>${k}</kbd></dt><dd>${v}</dd></div>`).join('')}</dl>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="h-faq">
+    <div class="wrap narrow">
+      <p class="kicker">${t.faqK}</p>
+      <h2 id="h-faq">${t.faqH}</h2>
+      ${t.faq.map(([q, ans]) => `<details><summary>${q}</summary><p>${ans}</p></details>`).join('\n      ')}
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="h-con">
+    <div class="wrap narrow center">
+      ${icon('mail', 'ic huge')}
+      <p class="kicker">${t.conK}</p>
+      <h2 id="h-con">${t.conH}</h2>
+      <p>${t.conP}</p>
+      <a class="btn main" href="mailto:${MAIL}" dir="ltr">${MAIL}</a>
+    </div>
+  </section>
+</main>
+${footer(t, a)}
+</body>
+</html>
+`;
+}
+
+// The privacy policy: both languages on one page, the URL given to Google Play.
+const PRIV = {
+  ar: `<h1>سياسة الخصوصية لتطبيق «دار»</h1>
+<p class="date">آخر تحديث: 16 ديسمبر 2026</p>
+<p>«دار» تطبيق لأجهزة التلفاز بنظام Android TV، يعرض الساعة والتاريخ ومواقيت الصلاة والأذكار والقرآن الكريم وخلفيات الشاشة. توضح هذه الصفحة ما يتعامل معه التطبيق من بيانات.</p>
+<h2>ما لا نجمعه</h2>
+<ul>
+  <li>لا يوجد حساب ولا تسجيل دخول.</li>
+  <li>لا إعلانات، ولا أدوات تحليل أو تتبّع، ولا معرّف إعلانات.</li>
+  <li>لا يملك المطوّر أي خادم يستقبل بياناتك، ولا يحتفظ بأي بيانات عنك.</li>
+</ul>
+<h2>ما يبقى في التلفاز</h2>
+<p>الإعدادات، والمدينة المختارة، والصور والرسائل والأذكار التي تُرسل من الجوال، تُحفظ في ذاكرة التلفاز وحده. تنتقل من الجوال إلى التلفاز مباشرة داخل شبكة البيت، بعد إدخال رمز ربط من أربعة أرقام يظهر على شاشة التلفاز، ولا تُرفع إلى الإنترنت. تُحذف بحذفها من التطبيق، أو بحذف التطبيق أو بياناته من إعدادات التلفاز.</p>
+<h2>ما يتصل بالإنترنت</h2>
+<ul>
+  <li><b>درجة الحرارة:</b> يرسل التلفاز إحداثيات المدينة المختارة (لا موقع الجهاز) إلى خدمة الطقس Open-Meteo لعرض درجة الحرارة الحالية. يمكن إيقاف ذلك من الإعدادات.</li>
+  <li><b>القرآن الكريم:</b> تُشغَّل التلاوات من خوادم mp3quran.net.</li>
+  <li><b>القنوات ومقاطع يوتيوب:</b> إن اخترت قناة من الإنترنت أو مقطع يوتيوب، يُشغَّل من مصدره، ويوتيوب عبر مشغّله الرسمي (youtube-nocookie.com).</li>
+</ul>
+<p>هذه الخدمات تتلقى عنوان IP الخاص بالاتصال كأي موقع على الإنترنت، وتخضع لسياسات الخصوصية الخاصة بها.</p>
+<h2>صلاحيات التطبيق</h2>
+<ul>
+  <li><b>الإنترنت والشبكة:</b> للخدمات أعلاه، وليستقبل التلفاز ما يُرسل من الجوال داخل شبكة البيت.</li>
+  <li><b>قائمة قنوات التلفاز:</b> فقط إن اخترت عرض قناة من مداخل التلفاز بجانب الساعة. تُستخدم داخل التلفاز ولا تُرسل لأي جهة.</li>
+  <li><b>التطبيقات المثبّتة:</b> ليختار المستخدم تطبيقات يثبّتها في صف التطبيقات. لا تُرسل القائمة لأي جهة.</li>
+</ul>
+<h2>الأطفال</h2>
+<p>التطبيق غير موجّه للأطفال، ولا يجمع بيانات من أي مستخدم.</p>
+<h2>هذا الموقع</h2>
+<p>هذا الموقع صفحات ثابتة على GitHub Pages، بلا ملفات تعريف ارتباط ولا أدوات تحليل.</p>
+<h2>التواصل</h2>
+<p>لأي سؤال عن الخصوصية: <a href="mailto:${MAIL}">${MAIL}</a></p>`,
+  en: `<h1>Privacy Policy for Dar</h1>
+<p class="date">Last updated: 16 December 2026</p>
+<p>Dar is an Android TV app that shows the clock and dates, prayer times, adhkar, the Holy Quran and screen backgrounds. This page explains what data the app handles.</p>
+<h2>What we do not collect</h2>
+<ul>
+  <li>There is no account and no sign-in.</li>
+  <li>No ads, no analytics or tracking tools, and no advertising ID.</li>
+  <li>The developer runs no server that receives your data and keeps no data about you.</li>
+</ul>
+<h2>What stays on the TV</h2>
+<p>The settings, the chosen city, and the photos, notes and adhkar sent from a phone are stored on the TV alone. They go from the phone straight to the TV inside the home network, after entering a four-digit pairing code shown on the TV screen, and are never uploaded to the internet. They are deleted by removing them in the app, or by uninstalling the app or clearing its data in the TV's settings.</p>
+<h2>What reaches the internet</h2>
+<ul>
+  <li><b>Temperature:</b> the TV sends the coordinates of the chosen city (not the device's location) to the Open-Meteo weather service to show the current temperature. This can be turned off in the settings.</li>
+  <li><b>The Holy Quran:</b> recitations are played from mp3quran.net's servers.</li>
+  <li><b>Channels and YouTube videos:</b> if you choose an internet channel or a YouTube video, it plays from its source, and YouTube through its official player (youtube-nocookie.com).</li>
+</ul>
+<p>These services receive the connection's IP address, as any website does, and are subject to their own privacy policies.</p>
+<h2>App permissions</h2>
+<ul>
+  <li><b>Internet and network:</b> for the services above, and so the TV can receive what a phone sends inside the home network.</li>
+  <li><b>The TV's channel list:</b> only if you choose to show one of the TV's inputs beside the clock. It is used on the TV and sent nowhere.</li>
+  <li><b>Installed apps:</b> so you can pick apps to pin in the apps row. The list is sent nowhere.</li>
+</ul>
+<h2>Children</h2>
+<p>The app is not directed at children and collects no data from any user.</p>
+<h2>This website</h2>
+<p>This website is static pages on GitHub Pages, with no cookies and no analytics.</p>
+<h2>Contact</h2>
+<p>For any privacy question: <a href="mailto:${MAIL}">${MAIL}</a></p>`,
+};
+
+function privacy() {
+  const t = T.ar;
+  return `${head(t, { title: 'سياسة الخصوصية – دار | Privacy Policy – Dar', desc: 'سياسة الخصوصية لتطبيق دار لأجهزة Android TV. Privacy policy for the Dar Android TV app.', url: SITE + 'privacy/', lang: 'ar', depth: '../' })}
+<body>
+${header(t, '../', '../')}
+<main id="main" class="doc">
+  <div class="wrap narrow">
+    <nav class="jump" aria-label="اللغة / Language"><a href="#ar">العربية</a><a href="#en" lang="en">English</a></nav>
+    <article id="ar" dir="rtl" lang="ar">
+${PRIV.ar}
+    </article>
+    <article id="en" dir="ltr" lang="en">
+${PRIV.en}
+    </article>
+  </div>
+</main>
+${footer(t, '../')}
+</body>
+</html>
+`;
+}
+
+function apk() {
+  return `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dar-tv.apk</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=${APK}">
+<link rel="canonical" href="${APK}">
+</head>
+<body style="font-family:system-ui,sans-serif;text-align:center;padding:48px 16px">
+<p>جارٍ تنزيل «دار»… <a href="${APK}">dar-tv.apk</a></p>
+<p lang="en" dir="ltr">Downloading Dar… <a href="${APK}">dar-tv.apk</a></p>
+</body>
+</html>
+`;
+}
+
+function notFound() {
+  const t = T.ar;
+  return `${head(t, { title: 'دار – 404', desc: t.desc, url: SITE + '404.html', lang: 'ar', depth: '/dar-tv-site/' })}
+<body>
+${header(t, '/dar-tv-site/', '/dar-tv-site/')}
+<main id="main" class="doc center">
+  <div class="wrap narrow">
+    <h1>404</h1>
+    <p>${T.ar.nf} <a href="/dar-tv-site/">${T.ar.home}</a></p>
+    <p lang="en" dir="ltr">${T.en.nf} <a href="/dar-tv-site/en/">${T.en.home}</a></p>
+  </div>
+</main>
+${footer(t, '/dar-tv-site/')}
+</body>
+</html>
+`;
+}
+
+const out = (p, s) => { const f = join(ROOT, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s); console.log('wrote', p); };
+out('index.html', page('ar'));
+out('en/index.html', page('en'));
+out('privacy/index.html', privacy());
+out('apk/index.html', apk());
+out('404.html', notFound());
