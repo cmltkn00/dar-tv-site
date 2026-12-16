@@ -9,6 +9,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://cmltkn00.github.io/dar-tv-site/';
 const APK = 'https://github.com/cmltkn00/dar-tv-site/releases/latest/download/dar-tv.apk';
 const SHORT = 'cmltkn00.github.io/dar-tv-site/apk';
+const CODE = '4261582'; // the Downloader code (AFTVnews URL shortener, aftv.news/4261582) → releases/latest/download/dar-tv.apk
 const MAIL = 'dar.tv.app@gmail.com';
 const PLAY = ''; // the Google Play link, once the app is published there
 
@@ -45,7 +46,7 @@ const T = {
     kicker: 'تطبيق لأجهزة Android TV',
     h1: 'شاشة البيت <span>لتلفازك</span>',
     lead: 'مواقيت الصلاة وتنبيه الأذان، والقرآن الكريم، والأذكار، وخلفيات جميلة للشاشة. يُدار بالريموت وحده، ويُقرأ من آخر الغرفة.',
-    tvNote: `على التلفاز: متصفح التلفاز لا يثبّت ملفات APK. استخدم تطبيق Downloader واكتب فيه <code dir="ltr">${SHORT}</code>`,
+    tvNote: `على التلفاز: متصفح التلفاز لا يثبّت ملفات APK. استخدم تطبيق Downloader واكتب فيه الرمز <code dir="ltr">${CODE}</code>`,
     apk: 'حمّل ملف APK', playSoon: 'قريبًا على Google Play', playGo: 'احصل عليه من Google Play',
     facts: [['60', 'قارئًا للقرآن الكريم'], ['0', 'حسابات أو إعلانات'], ['8', 'طرق لحساب المواقيت']],
     heroAlt: 'الشاشة الرئيسية لتطبيق دار على التلفاز: الساعة ومواقيت الصلاة وصف التطبيقات',
@@ -84,7 +85,7 @@ const T = {
     insK: 'التثبيت', insH: 'ثلاث طرق لتثبيت «دار»',
     ins: [
       ['play', 'من Google Play', 'ابحث عن «دار» في متجر التلفاز وثبّته. <b>قريبًا.</b>'],
-      ['link', 'بتطبيق Downloader', `ثبّت Downloader من متجر التلفاز، واسمح له بالتثبيت من مصادر غير معروفة، ثم اكتب فيه:<code dir="ltr">${SHORT}</code>`],
+      ['link', 'بتطبيق Downloader', `ثبّت Downloader من متجر التلفاز، واسمح له بالتثبيت من مصادر غير معروفة، ثم اكتب فيه الرمز:<code dir="ltr" class="code">${CODE}</code><small>أو الرابط <span dir="ltr">${SHORT}</span></small>`],
       ['usb', 'بذاكرة USB', 'حمّل <b>dar-tv.apk</b> من الزر أدناه، وانسخه إلى ذاكرة USB، ثم افتحه من مدير الملفات في التلفاز.'],
     ],
     insNote: 'بعد التثبيت افتح «دار» من قائمة التطبيقات، واختر مدينتك من الإعدادات ← الموقع. يعمل على Android TV وGoogle TV من الإصدار 7.0 فما فوق.',
@@ -113,7 +114,7 @@ const T = {
     kicker: 'An app for Android TV',
     h1: 'The home screen <span>for your TV</span>',
     lead: 'Prayer times and adhan alerts, the Holy Quran, adhkar and beautiful screen backgrounds. Run with the remote alone, and readable from across the room.',
-    tvNote: `On the TV: the TV\u2019s browser can\u2019t install APK files. Use the Downloader app and type in it <code dir="ltr">${SHORT}</code>`,
+    tvNote: `On the TV: the TV\u2019s browser can\u2019t install APK files. Use the Downloader app and type in it the code <code dir="ltr">${CODE}</code>`,
     apk: 'Download the APK', playSoon: 'Coming to Google Play', playGo: 'Get it on Google Play',
     facts: [['60', 'Quran reciters'], ['0', 'accounts or ads'], ['8', 'prayer time methods']],
     heroAlt: 'Dar’s home screen on a TV: the clock, prayer times and the apps row',
@@ -152,7 +153,7 @@ const T = {
     insK: 'Install', insH: 'Three ways to install Dar',
     ins: [
       ['play', 'From Google Play', 'Search for “Dar” in the TV’s store and install it. <b>Coming soon.</b>'],
-      ['link', 'With the Downloader app', `Install Downloader from the TV’s store, allow it to install unknown apps, then type in it:<code dir="ltr">${SHORT}</code>`],
+      ['link', 'With the Downloader app', `Install Downloader from the TV’s store, allow it to install unknown apps, then type in it the code:<code dir="ltr" class="code">${CODE}</code><small>or the link <span dir="ltr">${SHORT}</span></small>`],
       ['usb', 'With a USB stick', 'Download <b>dar-tv.apk</b> with the button below, copy it to a USB stick, then open it from the TV’s file manager.'],
     ],
     insNote: 'After installing, open Dar from the apps list and choose your city in Settings → Location. It runs on Android TV and Google TV 7.0 and later.',

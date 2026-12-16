@@ -170,3 +170,6 @@ details p{padding:0 22px 18px;margin:0;color:var(--muted)}
 .tvnote.on-light{margin:18px auto 0;justify-content:center;color:var(--ink);background:rgba(16,192,176,.1);border:1px solid rgba(16,192,176,.35);border-radius:14px;padding:12px 16px;width:fit-content}
 .tvnote.on-light .ic{color:var(--teal-ink)}
 .tvnote.on-light code{background:var(--blue);color:#fff}
+.way code.code{font-size:30px;font-weight:700;letter-spacing:.12em;text-align:center;padding:12px}
+.way small{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+.tvnote code{font-weight:700;letter-spacing:.06em}
