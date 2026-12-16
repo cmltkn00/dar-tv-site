@@ -9,8 +9,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://cmltkn00.github.io/dar-tv-site/';
 const APK = 'https://github.com/cmltkn00/dar-tv-site/releases/latest/download/dar-tv.apk';
 const SHORT = 'cmltkn00.github.io/dar-tv-site/apk';
+const CODE = '4261582'; // the Downloader code (AFTVnews URL shortener, aftv.news/4261582) → releases/latest/download/dar-tv.apk
 const MAIL = 'dar.tv.app@gmail.com';
 const PLAY = ''; // the Google Play link, once the app is published there
+const CSP = "default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'";   // no scripts, nothing from other sites
+const SEC = `<meta http-equiv="Content-Security-Policy" content="${CSP}">\n<meta name="referrer" content="strict-origin-when-cross-origin">`;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -45,13 +48,14 @@ const T = {
     kicker: 'تطبيق لأجهزة Android TV',
     h1: 'شاشة البيت <span>لتلفازك</span>',
     lead: 'مواقيت الصلاة وتنبيه الأذان، والقرآن الكريم، والأذكار، وخلفيات جميلة للشاشة. يُدار بالريموت وحده، ويُقرأ من آخر الغرفة.',
+    tvNote: `على التلفاز: متصفح التلفاز لا يثبّت ملفات APK. استخدم تطبيق Downloader واكتب فيه الرمز <code dir="ltr">${CODE}</code>`,
     apk: 'حمّل ملف APK', playSoon: 'قريبًا على Google Play', playGo: 'احصل عليه من Google Play',
     facts: [['60', 'قارئًا للقرآن الكريم'], ['0', 'حسابات أو إعلانات'], ['8', 'طرق لحساب المواقيت']],
     heroAlt: 'الشاشة الرئيسية لتطبيق دار على التلفاز: الساعة ومواقيت الصلاة وصف التطبيقات',
     tourK: 'جولة في التطبيق',
     tour: [
       { id: 'prayer', img: 'tv-settings', k: 'مواقيت الصلاة', h: 'الصلاة القادمة أمام عينك، والأذان لا يفوتك',
-        p: 'تُحسب المواقيت داخل التلفاز لأي مدينة في العالم، فتعمل بلا إنترنت. عدّ تنازلي للصلاة القادمة، وتنبيه قبل الأذان بالمدة التي تختارها، وشريط «حان الآن وقت الأذان».',
+        p: 'في مدن السعودية تُعرض مواقيت تقويم أم القرى الرسمي كما هي، ويحفظها التلفاز لسنة كاملة. وفي بقية مدن العالم تُحسب داخل التلفاز، فتعمل بلا إنترنت. عدّ تنازلي للصلاة القادمة، وتنبيه قبل الأذان بالمدة التي تختارها، وشريط «حان الآن وقت الأذان».',
         li: ['أم القرى، ورابطة العالم الإسلامي، والهيئة المصرية، والكويت، وقطر، ودبي، وكراتشي، وأمريكا الشمالية', 'العصر على مذهب الجمهور أو الحنفي، وتعديل يدوي بالدقائق', 'التاريخ الهجري بجانب الميلادي'],
         alt: 'إعدادات مواقيت الصلاة في دار: أم القرى وحساب العصر والتعديل اليدوي ومواقيت اليوم' },
       { id: 'quran', img: 'tv-quran', k: 'القرآن الكريم', h: 'المصحف كاملًا بأصوات ستين قارئًا وقراءة',
@@ -75,7 +79,7 @@ const T = {
     more: [
       ['sun', 'أذكار في وقتها', 'الصباح والمساء وبعد الصلاة وقبل النوم، وأذكارك أنت من الجوال.'],
       ['temp', 'درجة الحرارة', 'الحالية لمدينتك، ويمكن إخفاؤها.'],
-      ['grid', 'صف التطبيقات', 'ثبّت ما تستخدمه كثيرًا، وزر لقنوات التلفاز.'],
+      ['grid', 'صف التطبيقات', 'ثبّت ما تستخدمه كثيرًا، وزر لقنوات التلفاز، وزر «التطبيقات» يعرض كل تطبيقات الجهاز لتفتح أيًّا منها.'],
       ['moon', 'شاشة توقف', 'اجعل «دار» شاشة التوقف حين يُترك التلفاز.'],
       ['tv', 'قناة بجانب الساعة', 'رابط بث تكتبه، أو مدخل من مداخل التلفاز.'],
       ['shield', 'بلا حساب ولا إعلانات', 'صورك ورسائلك تبقى في التلفاز.'],
@@ -83,7 +87,7 @@ const T = {
     insK: 'التثبيت', insH: 'ثلاث طرق لتثبيت «دار»',
     ins: [
       ['play', 'من Google Play', 'ابحث عن «دار» في متجر التلفاز وثبّته. <b>قريبًا.</b>'],
-      ['link', 'بتطبيق Downloader', `ثبّت Downloader من متجر التلفاز، واسمح له بالتثبيت من مصادر غير معروفة، ثم اكتب فيه:<code dir="ltr">${SHORT}</code>`],
+      ['link', 'بتطبيق Downloader', `ثبّت Downloader من متجر التلفاز، واسمح له بالتثبيت من مصادر غير معروفة، ثم اكتب فيه الرمز:<code dir="ltr" class="code">${CODE}</code><small>أو الرابط <span dir="ltr">${SHORT}</span></small>`],
       ['usb', 'بذاكرة USB', 'حمّل <b>dar-tv.apk</b> من الزر أدناه، وانسخه إلى ذاكرة USB، ثم افتحه من مدير الملفات في التلفاز.'],
     ],
     insNote: 'بعد التثبيت افتح «دار» من قائمة التطبيقات، واختر مدينتك من الإعدادات ← الموقع. يعمل على Android TV وGoogle TV من الإصدار 7.0 فما فوق.',
@@ -91,8 +95,8 @@ const T = {
     rem: [['الأسهم', 'التنقل بين الأزرار والعناصر'], ['OK', 'الاختيار والفتح'], ['رجوع', 'إغلاق أي صفحة والعودة للشاشة الرئيسية'], ['تشغيل/إيقاف', 'إيقاف التلاوة ومتابعتها من أي مكان'], ['التالي / السابق', 'السورة التالية أو السابقة']],
     faqK: 'أسئلة شائعة', faqH: 'قبل أن تسأل',
     faq: [
-      ['هل يحتاج التطبيق إلى إنترنت؟', 'المواقيت والأذكار تعمل بدونه. الاستماع إلى القرآن ودرجة الحرارة والقنوات تحتاج اتصالًا.'],
-      ['المواقيت تختلف دقيقة أو دقيقتين عن تقويم المسجد', 'اختر طريقة الحساب المعتمدة في بلدك، ثم استخدم «تعديل يدوي بالدقائق» في الإعدادات ← مواقيت الصلاة. وفي مدن السعودية تأتي المواقيت من تقويم أم القرى الرسمي مباشرة.'],
+      ['هل يحتاج التطبيق إلى إنترنت؟', 'المواقيت والأذكار تعمل بدونه، وفي السعودية يلزم اتصال مرة في السنة لجلب تقويم أم القرى الرسمي. الاستماع إلى القرآن ودرجة الحرارة والقنوات تحتاج اتصالًا.'],
+      ['المواقيت تختلف دقيقة أو دقيقتين عن تقويم المسجد', 'في السعودية تأتي المواقيت من تقويم أم القرى الرسمي نفسه بعد أول اتصال بالإنترنت. وفي غيرها اختر طريقة الحساب المعتمدة في بلدك، ثم استخدم «تعديل يدوي بالدقائق» في الإعدادات ← مواقيت الصلاة.'],
       ['الجوال لا يفتح صفحة الإرسال', 'تأكد أن الجوال والتلفاز على شبكة Wi-Fi نفسها، وأن الجوال ليس على بيانات الجوال.'],
       ['ظهرت رسالة «تعذّر تشغيل السورة»', 'تأكد من اتصال التلفاز بالإنترنت، أو جرّب قارئًا آخر؛ السور غير المتوفرة بصوت قارئ تظهر باهتة.'],
       ['هل يعمل على الجوال أو التابلت؟', 'لا، «دار» مصمم لشاشة التلفاز والريموت. الجوال يُستخدم فقط للإرسال إلى التلفاز.'],
@@ -112,13 +116,14 @@ const T = {
     kicker: 'An app for Android TV',
     h1: 'The home screen <span>for your TV</span>',
     lead: 'Prayer times and adhan alerts, the Holy Quran, adhkar and beautiful screen backgrounds. Run with the remote alone, and readable from across the room.',
+    tvNote: `On the TV: the TV\u2019s browser can\u2019t install APK files. Use the Downloader app and type in it the code <code dir="ltr">${CODE}</code>`,
     apk: 'Download the APK', playSoon: 'Coming to Google Play', playGo: 'Get it on Google Play',
     facts: [['60', 'Quran reciters'], ['0', 'accounts or ads'], ['8', 'prayer time methods']],
     heroAlt: 'Dar’s home screen on a TV: the clock, prayer times and the apps row',
     tourK: 'A tour of the app',
     tour: [
       { id: 'prayer', img: 'tv-settings', k: 'Prayer times', h: 'The next prayer in view, and never a missed adhan',
-        p: 'Times are calculated on the TV for any city in the world, so they work offline. A countdown to the next prayer, an alert before the adhan as early as you choose, and an “It’s time for the adhan” banner.',
+        p: 'In Saudi cities the times are the official Umm al-Qura calendar’s own, kept on the TV for a whole year. Anywhere else in the world they are calculated on the TV, so they work offline. A countdown to the next prayer, an alert before the adhan as early as you choose, and an “It’s time for the adhan” banner.',
         li: ['Umm al-Qura, Muslim World League, Egyptian, Kuwait, Qatar, Dubai, Karachi and ISNA', 'Asr by the majority or Hanafi school, with a manual adjustment in minutes', 'The Hijri date beside the Gregorian one'],
         alt: 'Dar\u2019s prayer times settings: the method, Asr, the manual adjustment and today\u2019s times' },
       { id: 'quran', img: 'tv-quran', k: 'The Holy Quran', h: 'The whole Quran in sixty reciters’ voices',
@@ -142,7 +147,7 @@ const T = {
     more: [
       ['sun', 'Adhkar on time', 'Morning, evening, after prayer and before sleep, plus your own from the phone.'],
       ['temp', 'Temperature', 'The current reading for your city, and it can be hidden.'],
-      ['grid', 'Apps row', 'Pin what you use most, plus a key for the TV’s channels.'],
+      ['grid', 'Apps row', 'Pin what you use most, plus a key for the TV’s channels and an “Apps” key that lists every app on the TV to open any of them.'],
       ['moon', 'Screensaver', 'Make Dar the screensaver when the TV sits idle.'],
       ['tv', 'A channel beside the clock', 'A stream link you type, or one of the TV’s inputs.'],
       ['shield', 'No account, no ads', 'Your photos and notes stay on the TV.'],
@@ -150,7 +155,7 @@ const T = {
     insK: 'Install', insH: 'Three ways to install Dar',
     ins: [
       ['play', 'From Google Play', 'Search for “Dar” in the TV’s store and install it. <b>Coming soon.</b>'],
-      ['link', 'With the Downloader app', `Install Downloader from the TV’s store, allow it to install unknown apps, then type in it:<code dir="ltr">${SHORT}</code>`],
+      ['link', 'With the Downloader app', `Install Downloader from the TV’s store, allow it to install unknown apps, then type in it the code:<code dir="ltr" class="code">${CODE}</code><small>or the link <span dir="ltr">${SHORT}</span></small>`],
       ['usb', 'With a USB stick', 'Download <b>dar-tv.apk</b> with the button below, copy it to a USB stick, then open it from the TV’s file manager.'],
     ],
     insNote: 'After installing, open Dar from the apps list and choose your city in Settings → Location. It runs on Android TV and Google TV 7.0 and later.',
@@ -158,8 +163,8 @@ const T = {
     rem: [['Arrows', 'Move between buttons and items'], ['OK', 'Select and open'], ['Back', 'Close any page and return home'], ['Play/Pause', 'Pause and resume the recitation from anywhere'], ['Next / Previous', 'The next or previous surah']],
     faqK: 'FAQ', faqH: 'Before you ask',
     faq: [
-      ['Does the app need the internet?', 'Prayer times and adhkar work offline. The Quran, the temperature and channels need a connection.'],
-      ['The times differ by a minute or two from my mosque’s calendar', 'Choose your country’s method, then use “Manual adjustment in minutes” in Settings → Prayer times. In Saudi cities the times come straight from the official Umm al-Qura calendar.'],
+      ['Does the app need the internet?', 'Prayer times and adhkar work offline; in Saudi Arabia a connection once a year fetches the official Umm al-Qura calendar. The Quran, the temperature and channels need a connection.'],
+      ['The times differ by a minute or two from my mosque’s calendar', 'In Saudi Arabia the times come from the official Umm al-Qura calendar itself after the first internet connection. Elsewhere, choose your country’s method, then use “Manual adjustment in minutes” in Settings → Prayer times.'],
       ['My phone won’t open the send page', 'Make sure the phone and the TV are on the same Wi-Fi, and that the phone isn’t on mobile data.'],
       ['I see “Couldn’t play the surah”', 'Check the TV’s internet connection, or try another reciter; surahs a reciter lacks are shown dimmed.'],
       ['Does it work on phones or tablets?', 'No, Dar is made for the TV screen and the remote. The phone is only used to send things to the TV.'],
@@ -179,6 +184,7 @@ function head(t, { title, desc, url, lang, alt, depth }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+${SEC}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="theme-color" content="#002868">
@@ -263,6 +269,7 @@ ${header(t, a, a + (lang === 'ar' ? '' : 'en/'))}
           <a class="btn main" href="${APK}">${icon('down')}<span>${t.apk}</span></a>
           ${playBtn(t)}
         </div>
+        <p class="tvnote">${icon('tv')}<span>${t.tvNote}</span></p>
         <dl class="facts">${t.facts.map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join('')}</dl>
       </div>
       <div class="hero-media">
@@ -295,6 +302,7 @@ ${tour}
         <a class="btn main" href="${APK}">${icon('down')}<span>${t.apk}</span></a>
         ${playBtn(t)}
       </div>
+      <p class="tvnote on-light">${icon('tv')}<span>${t.tvNote}</span></p>
       <p class="note">${t.insNote}</p>
     </div>
   </section>
@@ -349,6 +357,7 @@ const PRIV = {
 <h2>ما يتصل بالإنترنت</h2>
 <ul>
   <li><b>درجة الحرارة:</b> يرسل التلفاز إحداثيات المدينة المختارة (لا موقع الجهاز) إلى خدمة الطقس Open-Meteo لعرض درجة الحرارة الحالية. يمكن إيقاف ذلك من الإعدادات.</li>
+  <li><b>مواقيت الصلاة في السعودية:</b> يرسل التلفاز إحداثيات المدينة المختارة (لا موقع الجهاز) إلى خادم تقويم أم القرى الرسمي التابع لمدينة الملك عبدالعزيز للعلوم والتقنية، مرة واحدة في السنة، ليجلب مواقيت السنة ويحفظها.</li>
   <li><b>القرآن الكريم:</b> تُشغَّل التلاوات من خوادم mp3quran.net.</li>
   <li><b>القنوات ومقاطع يوتيوب:</b> إن اخترت قناة من الإنترنت أو مقطع يوتيوب، يُشغَّل من مصدره، ويوتيوب عبر مشغّله الرسمي (youtube-nocookie.com).</li>
 </ul>
@@ -357,7 +366,7 @@ const PRIV = {
 <ul>
   <li><b>الإنترنت والشبكة:</b> للخدمات أعلاه، وليستقبل التلفاز ما يُرسل من الجوال داخل شبكة البيت.</li>
   <li><b>قائمة قنوات التلفاز:</b> فقط إن اخترت عرض قناة من مداخل التلفاز بجانب الساعة. تُستخدم داخل التلفاز ولا تُرسل لأي جهة.</li>
-  <li><b>التطبيقات المثبّتة:</b> ليختار المستخدم تطبيقات يثبّتها في صف التطبيقات. لا تُرسل القائمة لأي جهة.</li>
+  <li><b>التطبيقات المثبّتة:</b> ليختار المستخدم تطبيقات يثبّتها في صف التطبيقات، أو يفتح أيًّا منها من زر «التطبيقات». لا تُرسل القائمة لأي جهة.</li>
 </ul>
 <h2>الأطفال</h2>
 <p>التطبيق غير موجّه للأطفال، ولا يجمع بيانات من أي مستخدم.</p>
@@ -379,6 +388,7 @@ const PRIV = {
 <h2>What reaches the internet</h2>
 <ul>
   <li><b>Temperature:</b> the TV sends the coordinates of the chosen city (not the device's location) to the Open-Meteo weather service to show the current temperature. This can be turned off in the settings.</li>
+  <li><b>Prayer times in Saudi Arabia:</b> once a year, the TV sends the coordinates of the chosen city (not the device's location) to the server of the official Umm al-Qura calendar, run by King Abdulaziz City for Science and Technology (KACST), to fetch the year's times and keep them.</li>
   <li><b>The Holy Quran:</b> recitations are played from mp3quran.net's servers.</li>
   <li><b>Channels and YouTube videos:</b> if you choose an internet channel or a YouTube video, it plays from its source, and YouTube through its official player (youtube-nocookie.com).</li>
 </ul>
@@ -387,7 +397,7 @@ const PRIV = {
 <ul>
   <li><b>Internet and network:</b> for the services above, and so the TV can receive what a phone sends inside the home network.</li>
   <li><b>The TV's channel list:</b> only if you choose to show one of the TV's inputs beside the clock. It is used on the TV and sent nowhere.</li>
-  <li><b>Installed apps:</b> so you can pick apps to pin in the apps row. The list is sent nowhere.</li>
+  <li><b>Installed apps:</b> so you can pick apps to pin in the apps row, or open any of them from the “Apps” key. The list is sent nowhere.</li>
 </ul>
 <h2>Children</h2>
 <p>The app is not directed at children and collects no data from any user.</p>
@@ -427,10 +437,12 @@ function apk() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dar-tv.apk</title>
 <meta name="robots" content="noindex">
+${SEC}
+<link rel="stylesheet" href="../assets/site.css">
 <meta http-equiv="refresh" content="0; url=${APK}">
 <link rel="canonical" href="${APK}">
 </head>
-<body style="font-family:system-ui,sans-serif;text-align:center;padding:48px 16px">
+<body class="doc center">
 <p>جارٍ تنزيل «دار»… <a href="${APK}">dar-tv.apk</a></p>
 <p lang="en" dir="ltr">Downloading Dar… <a href="${APK}">dar-tv.apk</a></p>
 </body>
