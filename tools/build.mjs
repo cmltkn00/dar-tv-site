@@ -71,7 +71,7 @@ const T = {
         li: ['لا تطبيق على الجوال: تكفي الكاميرا والمتصفح', 'الجوال والتلفاز على شبكة Wi-Fi نفسها'],
         alt: 'شاشة الربط بالجوال: رمز QR ورمز من أربعة أرقام', phoneAlt: 'صفحة الإرسال على الجوال' },
       { id: 'look', img: 'tv-home-day', k: 'كما تحب', h: 'ليل دار، نهار دار، وما يظهر بجانب الساعة',
-        p: 'بجانب الساعة: المواقيت، أو صور تتبدل، أو قناة، أو مقطع يوتيوب. صف لتطبيقاتك المفضلة يفتحها الريموت مباشرة، وتبديل تلقائي بين الفاتح والداكن عند الشروق والمغرب.',
+        p: 'بجانب الساعة: المواقيت، أو الأخبار ومباريات اليوم فوق المواقيت، أو صور تتبدل، أو قناة، أو مقطع يوتيوب. صف لتطبيقاتك المفضلة يفتحها الريموت مباشرة، وتبديل تلقائي بين الفاتح والداكن عند الشروق والمغرب.',
         li: ['خلفية بلون القالب أو بصورة', 'درجة الحرارة الحالية لمدينتك', 'العربية والإنجليزية'],
         alt: 'قالب نهار دار الفاتح للشاشة الرئيسية' },
     ],
@@ -81,7 +81,7 @@ const T = {
       ['temp', 'درجة الحرارة', 'الحالية لمدينتك، ويمكن إخفاؤها.'],
       ['grid', 'صف التطبيقات', 'ثبّت ما تستخدمه كثيرًا، وزر لقنوات التلفاز، وزر «التطبيقات» يعرض كل تطبيقات الجهاز لتفتح أيًّا منها.'],
       ['moon', 'شاشة توقف', 'اجعل «دار» شاشة التوقف حين يُترك التلفاز.'],
-      ['tv', 'قناة بجانب الساعة', 'رابط بث تكتبه، أو مدخل من مداخل التلفاز.'],
+      ['globe', 'الأخبار والمباريات', 'عناوين الأخبار ومباريات اليوم فوق المواقيت، وتختار أقسامها ودورياتها.'],
       ['shield', 'بلا حساب ولا إعلانات', 'صورك ورسائلك تبقى في التلفاز.'],
     ],
     insK: 'التثبيت', insH: 'ثلاث طرق لتثبيت «دار»',
@@ -95,7 +95,7 @@ const T = {
     rem: [['الأسهم', 'التنقل بين الأزرار والعناصر'], ['OK', 'الاختيار والفتح'], ['رجوع', 'إغلاق أي صفحة والعودة للشاشة الرئيسية'], ['تشغيل/إيقاف', 'إيقاف التلاوة ومتابعتها من أي مكان'], ['التالي / السابق', 'السورة التالية أو السابقة']],
     faqK: 'أسئلة شائعة', faqH: 'قبل أن تسأل',
     faq: [
-      ['هل يحتاج التطبيق إلى إنترنت؟', 'المواقيت والأذكار تعمل بدونه، وفي السعودية يلزم اتصال مرة في السنة لجلب تقويم أم القرى الرسمي. الاستماع إلى القرآن ودرجة الحرارة والقنوات تحتاج اتصالًا.'],
+      ['هل يحتاج التطبيق إلى إنترنت؟', 'المواقيت والأذكار تعمل بدونه، وفي السعودية يلزم اتصال مرة في السنة لجلب تقويم أم القرى الرسمي. الاستماع إلى القرآن ودرجة الحرارة والأخبار والمباريات والقنوات تحتاج اتصالًا.'],
       ['المواقيت تختلف دقيقة أو دقيقتين عن تقويم المسجد', 'في السعودية تأتي المواقيت من تقويم أم القرى الرسمي نفسه بعد أول اتصال بالإنترنت. وفي غيرها اختر طريقة الحساب المعتمدة في بلدك، ثم استخدم «تعديل يدوي بالدقائق» في الإعدادات ← مواقيت الصلاة.'],
       ['الجوال لا يفتح صفحة الإرسال', 'تأكد أن الجوال والتلفاز على شبكة Wi-Fi نفسها، وأن الجوال ليس على بيانات الجوال.'],
       ['ظهرت رسالة «تعذّر تشغيل السورة»', 'تأكد من اتصال التلفاز بالإنترنت، أو جرّب قارئًا آخر؛ السور غير المتوفرة بصوت قارئ تظهر باهتة.'],
@@ -139,7 +139,7 @@ const T = {
         li: ['No phone app: the camera and the browser are enough', 'The phone and the TV on the same Wi-Fi'],
         alt: 'The phone pairing screen: a QR code and a four-digit code', phoneAlt: 'The send page on a phone' },
       { id: 'look', img: 'tv-home-day', k: 'Your way', h: 'Dar Night, Dar Day, and what sits beside the clock',
-        p: 'Beside the clock: the prayer times, rotating photos, a channel or a YouTube video. A row of your favourite apps that the remote opens directly, and an automatic switch between light and dark at sunrise and sunset.',
+        p: 'Beside the clock: the prayer times, the news and today’s matches above them, rotating photos, a channel or a YouTube video. A row of your favourite apps that the remote opens directly, and an automatic switch between light and dark at sunrise and sunset.',
         li: ['A background in the theme’s colour or a photo', 'The current temperature in your city', 'Arabic and English'],
         alt: 'The light Dar Day theme of the home screen' },
     ],
@@ -149,7 +149,7 @@ const T = {
       ['temp', 'Temperature', 'The current reading for your city, and it can be hidden.'],
       ['grid', 'Apps row', 'Pin what you use most, plus a key for the TV’s channels and an “Apps” key that lists every app on the TV to open any of them.'],
       ['moon', 'Screensaver', 'Make Dar the screensaver when the TV sits idle.'],
-      ['tv', 'A channel beside the clock', 'A stream link you type, or one of the TV’s inputs.'],
+      ['globe', 'News and matches', 'Headlines and today’s matches above the prayer times; you pick the sections and leagues.'],
       ['shield', 'No account, no ads', 'Your photos and notes stay on the TV.'],
     ],
     insK: 'Install', insH: 'Three ways to install Dar',
@@ -163,7 +163,7 @@ const T = {
     rem: [['Arrows', 'Move between buttons and items'], ['OK', 'Select and open'], ['Back', 'Close any page and return home'], ['Play/Pause', 'Pause and resume the recitation from anywhere'], ['Next / Previous', 'The next or previous surah']],
     faqK: 'FAQ', faqH: 'Before you ask',
     faq: [
-      ['Does the app need the internet?', 'Prayer times and adhkar work offline; in Saudi Arabia a connection once a year fetches the official Umm al-Qura calendar. The Quran, the temperature and channels need a connection.'],
+      ['Does the app need the internet?', 'Prayer times and adhkar work offline; in Saudi Arabia a connection once a year fetches the official Umm al-Qura calendar. The Quran, the temperature, the news and matches, and channels need a connection.'],
       ['The times differ by a minute or two from my mosque’s calendar', 'In Saudi Arabia the times come from the official Umm al-Qura calendar itself after the first internet connection. Elsewhere, choose your country’s method, then use “Manual adjustment in minutes” in Settings → Prayer times.'],
       ['My phone won’t open the send page', 'Make sure the phone and the TV are on the same Wi-Fi, and that the phone isn’t on mobile data.'],
       ['I see “Couldn’t play the surah”', 'Check the TV’s internet connection, or try another reciter; surahs a reciter lacks are shown dimmed.'],
@@ -358,6 +358,7 @@ const PRIV = {
 <ul>
   <li><b>درجة الحرارة:</b> يرسل التلفاز إحداثيات المدينة المختارة (لا موقع الجهاز) إلى خدمة الطقس Open-Meteo لعرض درجة الحرارة الحالية. يمكن إيقاف ذلك من الإعدادات.</li>
   <li><b>مواقيت الصلاة في السعودية:</b> يرسل التلفاز إحداثيات المدينة المختارة (لا موقع الجهاز) إلى خادم تقويم أم القرى الرسمي التابع لمدينة الملك عبدالعزيز للعلوم والتقنية، مرة واحدة في السنة، ليجلب مواقيت السنة ويحفظها.</li>
+  <li><b>الأخبار والمباريات:</b> إن اخترت «الأخبار والمواقيت» بجانب الساعة، يجلب التلفاز عناوين الأخبار من الجزيرة نت وBBC، ومباريات اليوم من ESPN. ولا يُرسل إليها شيء عنك ولا عن مدينتك.</li>
   <li><b>القرآن الكريم:</b> تُشغَّل التلاوات من خوادم mp3quran.net.</li>
   <li><b>القنوات ومقاطع يوتيوب:</b> إن اخترت قناة من الإنترنت أو مقطع يوتيوب، يُشغَّل من مصدره، ويوتيوب عبر مشغّله الرسمي (youtube-nocookie.com).</li>
 </ul>
@@ -389,6 +390,7 @@ const PRIV = {
 <ul>
   <li><b>Temperature:</b> the TV sends the coordinates of the chosen city (not the device's location) to the Open-Meteo weather service to show the current temperature. This can be turned off in the settings.</li>
   <li><b>Prayer times in Saudi Arabia:</b> once a year, the TV sends the coordinates of the chosen city (not the device's location) to the server of the official Umm al-Qura calendar, run by King Abdulaziz City for Science and Technology (KACST), to fetch the year's times and keep them.</li>
+  <li><b>News and matches:</b> if you choose «News and prayer times» beside the clock, the TV fetches headlines from Al Jazeera and the BBC, and today's matches from ESPN. Nothing about you or your city is sent to them.</li>
   <li><b>The Holy Quran:</b> recitations are played from mp3quran.net's servers.</li>
   <li><b>Channels and YouTube videos:</b> if you choose an internet channel or a YouTube video, it plays from its source, and YouTube through its official player (youtube-nocookie.com).</li>
 </ul>
