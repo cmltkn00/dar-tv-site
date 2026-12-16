@@ -79,7 +79,7 @@ const T = {
     more: [
       ['sun', 'أذكار في وقتها', 'الصباح والمساء وبعد الصلاة وقبل النوم، وأذكارك أنت من الجوال.'],
       ['temp', 'درجة الحرارة', 'الحالية لمدينتك، ويمكن إخفاؤها.'],
-      ['grid', 'صف التطبيقات', 'ثبّت ما تستخدمه كثيرًا، وزر لقنوات التلفاز.'],
+      ['grid', 'صف التطبيقات', 'ثبّت ما تستخدمه كثيرًا، وزر لقنوات التلفاز، وزر «التطبيقات» يعرض كل تطبيقات الجهاز لتفتح أيًّا منها.'],
       ['moon', 'شاشة توقف', 'اجعل «دار» شاشة التوقف حين يُترك التلفاز.'],
       ['tv', 'قناة بجانب الساعة', 'رابط بث تكتبه، أو مدخل من مداخل التلفاز.'],
       ['shield', 'بلا حساب ولا إعلانات', 'صورك ورسائلك تبقى في التلفاز.'],
@@ -96,7 +96,7 @@ const T = {
     faqK: 'أسئلة شائعة', faqH: 'قبل أن تسأل',
     faq: [
       ['هل يحتاج التطبيق إلى إنترنت؟', 'المواقيت والأذكار تعمل بدونه، وفي السعودية يلزم اتصال مرة في السنة لجلب تقويم أم القرى الرسمي. الاستماع إلى القرآن ودرجة الحرارة والقنوات تحتاج اتصالًا.'],
-      ['المواقيت تختلف دقيقة أو دقيقتين عن تقويم المسجد', 'في السعودية تأتي المواقيت من تقويم أم القرى الرسمي نفسه بعد أول اتصال بالإنترنت. وفي غيرها اختر طريقة الحساب المعتمدة في بلدك، ثم استخدم «تعديل يدوي بالدقائق» في الإعدادات ← طريقة الحساب.'],
+      ['المواقيت تختلف دقيقة أو دقيقتين عن تقويم المسجد', 'في السعودية تأتي المواقيت من تقويم أم القرى الرسمي نفسه بعد أول اتصال بالإنترنت. وفي غيرها اختر طريقة الحساب المعتمدة في بلدك، ثم استخدم «تعديل يدوي بالدقائق» في الإعدادات ← مواقيت الصلاة.'],
       ['الجوال لا يفتح صفحة الإرسال', 'تأكد أن الجوال والتلفاز على شبكة Wi-Fi نفسها، وأن الجوال ليس على بيانات الجوال.'],
       ['ظهرت رسالة «تعذّر تشغيل السورة»', 'تأكد من اتصال التلفاز بالإنترنت، أو جرّب قارئًا آخر؛ السور غير المتوفرة بصوت قارئ تظهر باهتة.'],
       ['هل يعمل على الجوال أو التابلت؟', 'لا، «دار» مصمم لشاشة التلفاز والريموت. الجوال يُستخدم فقط للإرسال إلى التلفاز.'],
@@ -147,7 +147,7 @@ const T = {
     more: [
       ['sun', 'Adhkar on time', 'Morning, evening, after prayer and before sleep, plus your own from the phone.'],
       ['temp', 'Temperature', 'The current reading for your city, and it can be hidden.'],
-      ['grid', 'Apps row', 'Pin what you use most, plus a key for the TV’s channels.'],
+      ['grid', 'Apps row', 'Pin what you use most, plus a key for the TV’s channels and an “Apps” key that lists every app on the TV to open any of them.'],
       ['moon', 'Screensaver', 'Make Dar the screensaver when the TV sits idle.'],
       ['tv', 'A channel beside the clock', 'A stream link you type, or one of the TV’s inputs.'],
       ['shield', 'No account, no ads', 'Your photos and notes stay on the TV.'],
@@ -164,7 +164,7 @@ const T = {
     faqK: 'FAQ', faqH: 'Before you ask',
     faq: [
       ['Does the app need the internet?', 'Prayer times and adhkar work offline; in Saudi Arabia a connection once a year fetches the official Umm al-Qura calendar. The Quran, the temperature and channels need a connection.'],
-      ['The times differ by a minute or two from my mosque’s calendar', 'In Saudi Arabia the times come from the official Umm al-Qura calendar itself after the first internet connection. Elsewhere, choose your country’s method, then use “Manual adjustment in minutes” in Settings → Calculation.'],
+      ['The times differ by a minute or two from my mosque’s calendar', 'In Saudi Arabia the times come from the official Umm al-Qura calendar itself after the first internet connection. Elsewhere, choose your country’s method, then use “Manual adjustment in minutes” in Settings → Prayer times.'],
       ['My phone won’t open the send page', 'Make sure the phone and the TV are on the same Wi-Fi, and that the phone isn’t on mobile data.'],
       ['I see “Couldn’t play the surah”', 'Check the TV’s internet connection, or try another reciter; surahs a reciter lacks are shown dimmed.'],
       ['Does it work on phones or tablets?', 'No, Dar is made for the TV screen and the remote. The phone is only used to send things to the TV.'],
@@ -366,7 +366,7 @@ const PRIV = {
 <ul>
   <li><b>الإنترنت والشبكة:</b> للخدمات أعلاه، وليستقبل التلفاز ما يُرسل من الجوال داخل شبكة البيت.</li>
   <li><b>قائمة قنوات التلفاز:</b> فقط إن اخترت عرض قناة من مداخل التلفاز بجانب الساعة. تُستخدم داخل التلفاز ولا تُرسل لأي جهة.</li>
-  <li><b>التطبيقات المثبّتة:</b> ليختار المستخدم تطبيقات يثبّتها في صف التطبيقات. لا تُرسل القائمة لأي جهة.</li>
+  <li><b>التطبيقات المثبّتة:</b> ليختار المستخدم تطبيقات يثبّتها في صف التطبيقات، أو يفتح أيًّا منها من زر «التطبيقات». لا تُرسل القائمة لأي جهة.</li>
 </ul>
 <h2>الأطفال</h2>
 <p>التطبيق غير موجّه للأطفال، ولا يجمع بيانات من أي مستخدم.</p>
@@ -397,7 +397,7 @@ const PRIV = {
 <ul>
   <li><b>Internet and network:</b> for the services above, and so the TV can receive what a phone sends inside the home network.</li>
   <li><b>The TV's channel list:</b> only if you choose to show one of the TV's inputs beside the clock. It is used on the TV and sent nowhere.</li>
-  <li><b>Installed apps:</b> so you can pick apps to pin in the apps row. The list is sent nowhere.</li>
+  <li><b>Installed apps:</b> so you can pick apps to pin in the apps row, or open any of them from the “Apps” key. The list is sent nowhere.</li>
 </ul>
 <h2>Children</h2>
 <p>The app is not directed at children and collects no data from any user.</p>
