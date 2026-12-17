@@ -173,3 +173,9 @@ details p{padding:0 22px 18px;margin:0;color:var(--muted)}
 .way code.code{font-size:30px;font-weight:700;letter-spacing:.12em;text-align:center;padding:12px}
 .way small{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
 .tvnote code{font-weight:700;letter-spacing:.06em}
+
+.looks{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.looks li{display:grid;gap:6px;justify-items:center}
+.looks img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#050b1e;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,0 14px 28px -18px rgba(0,16,48,.6)}
+.looks span{font-size:14px;color:var(--muted)}
+@media (max-width:560px){.looks{grid-template-columns:repeat(2,minmax(0,1fr))}}
