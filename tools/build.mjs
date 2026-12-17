@@ -71,10 +71,10 @@ const T = {
         li: ['لا تطبيق على الجوال: تكفي الكاميرا والمتصفح', 'الجوال والتلفاز على شبكة Wi-Fi نفسها'],
         alt: 'شاشة الربط بالجوال: رمز QR ورمز من أربعة أرقام', phoneAlt: 'صفحة الإرسال على الجوال' },
       { id: 'news', img: 'tv-news', k: 'الأخبار والمباريات', h: 'عناوين من صحف تختارها، ومباريات اليوم بشعارات الأندية',
-        p: 'اختر المصادر: عكاظ والوطن والمدينة والشرق الأوسط وسكاي نيوز عربية وغيرها، والدوريات من السعودي إلى أبطال أوروبا. النتائج تتحدث أثناء المباراة، والأخبار في بطاقة مستقلة عن مواقيت الصلاة.',
-        li: ['عشرة أشكال للعرض تختار منها في الإعدادات', 'أقسام: سياسة واقتصاد ورياضة ومباريات اليوم'],
+        p: 'اختر المصادر: عكاظ والوطن والمدينة والشرق الأوسط وسكاي نيوز عربية وغيرها، وبجانب كل عنوان شعار مصدره. واختر الدوريات والكؤوس، من الدوري السعودي وكأس الملك إلى أبطال أوروبا. النتائج تتحدث أثناء المباراة، والأخبار في بطاقة مستقلة عن مواقيت الصلاة.',
+        li: ['أحد عشر شكلًا للعرض، منها شريط أخبار متحرك أسفل الشاشة بسرعة تختارها', 'أقسام: سياسة واقتصاد ورياضة ومباريات اليوم'],
         alt: 'شكل «يوم المباراة»: مباراة جارية بشعاري الناديين والنتيجة، وتحتها بقية مباريات اليوم',
-        looks: [['look-cols', 'عمودان'], ['look-band', 'الشريط الزجاجي'], ['look-grid', 'شبكة الشعارات'], ['look-desk', 'مكتب المصادر']] },
+        looks: [['look-crawl', 'شريط متحرك'], ['look-cols', 'عمودان'], ['look-band', 'الشريط الزجاجي'], ['look-grid', 'شبكة الشعارات']] },
       { id: 'look', img: 'tv-home-day', k: 'كما تحب', h: 'ليل دار، نهار دار، وما يظهر بجانب الساعة',
         p: 'بجانب الساعة: المواقيت، أو الأخبار ومباريات اليوم، أو صور تتبدل، أو قناة، أو مقطع يوتيوب. صف لتطبيقاتك المفضلة يفتحها الريموت مباشرة، وتبديل تلقائي بين الفاتح والداكن عند الشروق والمغرب.',
         li: ['خلفية بلون القالب أو بصورة', 'درجة الحرارة الحالية لمدينتك', 'العربية والإنجليزية'],
@@ -86,7 +86,7 @@ const T = {
       ['temp', 'درجة الحرارة', 'الحالية لمدينتك، ويمكن إخفاؤها.'],
       ['grid', 'صف التطبيقات', 'ثبّت ما تستخدمه كثيرًا، وزر لقنوات التلفاز، وزر «التطبيقات» يعرض كل تطبيقات الجهاز لتفتح أيًّا منها.'],
       ['moon', 'شاشة توقف', 'اجعل «دار» شاشة التوقف حين يُترك التلفاز.'],
-      ['globe', 'الأخبار والمباريات', 'عناوين من مصادر تختارها، منها عكاظ والوطن والمدينة، ومباريات اليوم بشعارات الأندية الرسمية، في عشرة أشكال عرض.'],
+      ['globe', 'الأخبار والمباريات', 'عناوين من مصادر تختارها، منها عكاظ والوطن والمدينة، ومباريات اليوم والكؤوس بشعارات الأندية الرسمية، في أحد عشر شكلًا منها شريط متحرك.'],
       ['shield', 'بلا حساب ولا إعلانات', 'صورك ورسائلك تبقى في التلفاز.'],
     ],
     insK: 'التثبيت', insH: 'ثلاث طرق لتثبيت «دار»',
@@ -144,10 +144,10 @@ const T = {
         li: ['No phone app: the camera and the browser are enough', 'The phone and the TV on the same Wi-Fi'],
         alt: 'The phone pairing screen: a QR code and a four-digit code', phoneAlt: 'The send page on a phone' },
       { id: 'news', img: 'tv-news', k: 'News and matches', h: 'Headlines from papers you choose, and today’s matches with the clubs’ logos',
-        p: 'Pick the sources, from the BBC and Arab News to Saudi papers in Arabic, and the leagues, from the Saudi Pro League to the Champions League. Scores update during the match, and the news sits in a card of its own, apart from the prayer times.',
-        li: ['Ten looks to choose from in the settings', 'Sections: politics, business, sport and today’s matches'],
+        p: 'Pick the sources, from the BBC and Arab News to Saudi papers in Arabic, each headline with its source’s logo beside it. Pick the leagues and cups, from the Saudi Pro League and the King’s Cup to the Champions League. Scores update during the match, and the news sits in a card of its own, apart from the prayer times.',
+        li: ['Eleven looks, among them a news crawl along the bottom of the screen at the speed you choose', 'Sections: politics, business, sport and today’s matches'],
         alt: 'The Matchday look: a live match with both clubs’ logos and the score, today’s other matches under it',
-        looks: [['look-cols', 'Two columns'], ['look-band', 'Glass band'], ['look-grid', 'Logo grid'], ['look-desk', 'Source desk']] },
+        looks: [['look-crawl', 'News crawl'], ['look-cols', 'Two columns'], ['look-band', 'Glass band'], ['look-grid', 'Logo grid']] },
       { id: 'look', img: 'tv-home-day', k: 'Your way', h: 'Dar Night, Dar Day, and what sits beside the clock',
         p: 'Beside the clock: the prayer times, the news and today’s matches, rotating photos, a channel or a YouTube video. A row of your favourite apps that the remote opens directly, and an automatic switch between light and dark at sunrise and sunset.',
         li: ['A background in the theme’s colour or a photo', 'The current temperature in your city', 'Arabic and English'],
@@ -159,7 +159,7 @@ const T = {
       ['temp', 'Temperature', 'The current reading for your city, and it can be hidden.'],
       ['grid', 'Apps row', 'Pin what you use most, plus a key for the TV’s channels and an “Apps” key that lists every app on the TV to open any of them.'],
       ['moon', 'Screensaver', 'Make Dar the screensaver when the TV sits idle.'],
-      ['globe', 'News and matches', 'Headlines from sources you choose, Saudi papers among them, and today’s matches with the clubs’ official logos, in ten looks.'],
+      ['globe', 'News and matches', 'Headlines from sources you choose, Saudi papers among them, and today’s matches and cups with the clubs’ official logos, in eleven looks, a news crawl among them.'],
       ['shield', 'No account, no ads', 'Your photos and notes stay on the TV.'],
     ],
     insK: 'Install', insH: 'Three ways to install Dar',
@@ -355,7 +355,7 @@ ${footer(t, a)}
 // The privacy policy: both languages on one page, the URL given to Google Play.
 const PRIV = {
   ar: `<h1>سياسة الخصوصية لتطبيق «دار»</h1>
-<p class="date">آخر تحديث: 16 ديسمبر 2026</p>
+<p class="date">آخر تحديث: 17 ديسمبر 2026</p>
 <p>«دار» تطبيق لأجهزة التلفاز بنظام Android TV، يعرض الساعة والتاريخ ومواقيت الصلاة والأذكار والقرآن الكريم وخلفيات الشاشة. توضح هذه الصفحة ما يتعامل معه التطبيق من بيانات.</p>
 <h2>ما لا نجمعه</h2>
 <ul>
@@ -369,7 +369,7 @@ const PRIV = {
 <ul>
   <li><b>درجة الحرارة:</b> يرسل التلفاز إحداثيات المدينة المختارة (لا موقع الجهاز) إلى خدمة الطقس Open-Meteo لعرض درجة الحرارة الحالية. يمكن إيقاف ذلك من الإعدادات.</li>
   <li><b>مواقيت الصلاة في السعودية:</b> يرسل التلفاز إحداثيات المدينة المختارة (لا موقع الجهاز) إلى خادم تقويم أم القرى الرسمي التابع لمدينة الملك عبدالعزيز للعلوم والتقنية، مرة واحدة في السنة، ليجلب مواقيت السنة ويحفظها.</li>
-  <li><b>الأخبار والمباريات:</b> إن اخترت «الأخبار والمواقيت» بجانب الساعة، يجلب التلفاز عناوين الأخبار من المصادر التي تختارها في الإعدادات (مثل عكاظ والوطن والمدينة والشرق الأوسط وسكاي نيوز عربية والجزيرة نت وBBC)، ومباريات اليوم وشعارات الأندية من 365Scores، ومن ESPN إن تعذّر. يُرسل إلى 365Scores المنطقة الزمنية للجهاز ليعرض مواعيد المباريات بتوقيتك، ولا يُرسل إليها ولا إلى المصادر الأخرى شيء عنك ولا عن مدينتك.</li>
+  <li><b>الأخبار والمباريات:</b> إن اخترت «الأخبار والمواقيت» بجانب الساعة، يجلب التلفاز عناوين الأخبار من المصادر التي تختارها في الإعدادات (مثل عكاظ والوطن والمدينة والشرق الأوسط وسكاي نيوز عربية والجزيرة نت وBBC)، ومباريات اليوم وشعارات الأندية من 365Scores، ومن ESPN إن تعذّر، وشعار كل مصدر من موقعه الرسمي (وشعارا BBC وDW محفوظان في التطبيق نفسه). يُرسل إلى 365Scores المنطقة الزمنية للجهاز ليعرض مواعيد المباريات بتوقيتك، ولا يُرسل إليها ولا إلى المصادر الأخرى شيء عنك ولا عن مدينتك.</li>
   <li><b>القرآن الكريم:</b> تُشغَّل التلاوات من خوادم mp3quran.net.</li>
   <li><b>القنوات ومقاطع يوتيوب:</b> إن اخترت قناة من الإنترنت أو مقطع يوتيوب، يُشغَّل من مصدره، ويوتيوب عبر مشغّله الرسمي (youtube-nocookie.com).</li>
 </ul>
@@ -387,7 +387,7 @@ const PRIV = {
 <h2>التواصل</h2>
 <p>لأي سؤال عن الخصوصية: <a href="mailto:${MAIL}">${MAIL}</a></p>`,
   en: `<h1>Privacy Policy for Dar</h1>
-<p class="date">Last updated: 16 December 2026</p>
+<p class="date">Last updated: 17 December 2026</p>
 <p>Dar is an Android TV app that shows the clock and dates, prayer times, adhkar, the Holy Quran and screen backgrounds. This page explains what data the app handles.</p>
 <h2>What we do not collect</h2>
 <ul>
@@ -401,7 +401,7 @@ const PRIV = {
 <ul>
   <li><b>Temperature:</b> the TV sends the coordinates of the chosen city (not the device's location) to the Open-Meteo weather service to show the current temperature. This can be turned off in the settings.</li>
   <li><b>Prayer times in Saudi Arabia:</b> once a year, the TV sends the coordinates of the chosen city (not the device's location) to the server of the official Umm al-Qura calendar, run by King Abdulaziz City for Science and Technology (KACST), to fetch the year's times and keep them.</li>
-  <li><b>News and matches:</b> if you choose «News and prayer times» beside the clock, the TV fetches headlines from the sources you choose in the settings (such as Okaz, Al-Watan, Al-Madina, Asharq Al-Awsat, Sky News Arabia, Al Jazeera, Arab News and the BBC), and today's matches and the clubs' logos from 365Scores, or from ESPN when it cannot answer. 365Scores is sent the device's time zone, so kickoff times show in your time; nothing about you or your city is sent to it or to the other sources.</li>
+  <li><b>News and matches:</b> if you choose «News and prayer times» beside the clock, the TV fetches headlines from the sources you choose in the settings (such as Okaz, Al-Watan, Al-Madina, Asharq Al-Awsat, Sky News Arabia, Al Jazeera, Arab News and the BBC), and today's matches and the clubs' logos from 365Scores, or from ESPN when it cannot answer, and each source's logo from its own website (the BBC and DW logos are kept in the app itself). 365Scores is sent the device's time zone, so kickoff times show in your time; nothing about you or your city is sent to it or to the other sources.</li>
   <li><b>The Holy Quran:</b> recitations are played from mp3quran.net's servers.</li>
   <li><b>Channels and YouTube videos:</b> if you choose an internet channel or a YouTube video, it plays from its source, and YouTube through its official player (youtube-nocookie.com).</li>
 </ul>
