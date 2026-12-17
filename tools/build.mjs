@@ -81,7 +81,7 @@ const T = {
       ['temp', 'درجة الحرارة', 'الحالية لمدينتك، ويمكن إخفاؤها.'],
       ['grid', 'صف التطبيقات', 'ثبّت ما تستخدمه كثيرًا، وزر لقنوات التلفاز، وزر «التطبيقات» يعرض كل تطبيقات الجهاز لتفتح أيًّا منها.'],
       ['moon', 'شاشة توقف', 'اجعل «دار» شاشة التوقف حين يُترك التلفاز.'],
-      ['globe', 'الأخبار والمباريات', 'عناوين الأخبار ومباريات اليوم فوق المواقيت، وتختار أقسامها ودورياتها.'],
+      ['globe', 'الأخبار والمباريات', 'عناوين من مصادر تختارها، منها عكاظ والوطن والمدينة، ومباريات اليوم بشعارات الأندية الرسمية، في عشرة أشكال عرض.'],
       ['shield', 'بلا حساب ولا إعلانات', 'صورك ورسائلك تبقى في التلفاز.'],
     ],
     insK: 'التثبيت', insH: 'ثلاث طرق لتثبيت «دار»',
@@ -149,7 +149,7 @@ const T = {
       ['temp', 'Temperature', 'The current reading for your city, and it can be hidden.'],
       ['grid', 'Apps row', 'Pin what you use most, plus a key for the TV’s channels and an “Apps” key that lists every app on the TV to open any of them.'],
       ['moon', 'Screensaver', 'Make Dar the screensaver when the TV sits idle.'],
-      ['globe', 'News and matches', 'Headlines and today’s matches above the prayer times; you pick the sections and leagues.'],
+      ['globe', 'News and matches', 'Headlines from sources you choose, Saudi papers among them, and today’s matches with the clubs’ official logos, in ten looks.'],
       ['shield', 'No account, no ads', 'Your photos and notes stay on the TV.'],
     ],
     insK: 'Install', insH: 'Three ways to install Dar',
@@ -358,7 +358,7 @@ const PRIV = {
 <ul>
   <li><b>درجة الحرارة:</b> يرسل التلفاز إحداثيات المدينة المختارة (لا موقع الجهاز) إلى خدمة الطقس Open-Meteo لعرض درجة الحرارة الحالية. يمكن إيقاف ذلك من الإعدادات.</li>
   <li><b>مواقيت الصلاة في السعودية:</b> يرسل التلفاز إحداثيات المدينة المختارة (لا موقع الجهاز) إلى خادم تقويم أم القرى الرسمي التابع لمدينة الملك عبدالعزيز للعلوم والتقنية، مرة واحدة في السنة، ليجلب مواقيت السنة ويحفظها.</li>
-  <li><b>الأخبار والمباريات:</b> إن اخترت «الأخبار والمواقيت» بجانب الساعة، يجلب التلفاز عناوين الأخبار من الجزيرة نت وBBC، ومباريات اليوم من ESPN. ولا يُرسل إليها شيء عنك ولا عن مدينتك.</li>
+  <li><b>الأخبار والمباريات:</b> إن اخترت «الأخبار والمواقيت» بجانب الساعة، يجلب التلفاز عناوين الأخبار من المصادر التي تختارها في الإعدادات (مثل عكاظ والوطن والمدينة والشرق الأوسط وسكاي نيوز عربية والجزيرة نت وBBC)، ومباريات اليوم وشعارات الأندية من 365Scores، ومن ESPN إن تعذّر. يُرسل إلى 365Scores المنطقة الزمنية للجهاز ليعرض مواعيد المباريات بتوقيتك، ولا يُرسل إليها ولا إلى المصادر الأخرى شيء عنك ولا عن مدينتك.</li>
   <li><b>القرآن الكريم:</b> تُشغَّل التلاوات من خوادم mp3quran.net.</li>
   <li><b>القنوات ومقاطع يوتيوب:</b> إن اخترت قناة من الإنترنت أو مقطع يوتيوب، يُشغَّل من مصدره، ويوتيوب عبر مشغّله الرسمي (youtube-nocookie.com).</li>
 </ul>
@@ -390,7 +390,7 @@ const PRIV = {
 <ul>
   <li><b>Temperature:</b> the TV sends the coordinates of the chosen city (not the device's location) to the Open-Meteo weather service to show the current temperature. This can be turned off in the settings.</li>
   <li><b>Prayer times in Saudi Arabia:</b> once a year, the TV sends the coordinates of the chosen city (not the device's location) to the server of the official Umm al-Qura calendar, run by King Abdulaziz City for Science and Technology (KACST), to fetch the year's times and keep them.</li>
-  <li><b>News and matches:</b> if you choose «News and prayer times» beside the clock, the TV fetches headlines from Al Jazeera and the BBC, and today's matches from ESPN. Nothing about you or your city is sent to them.</li>
+  <li><b>News and matches:</b> if you choose «News and prayer times» beside the clock, the TV fetches headlines from the sources you choose in the settings (such as Okaz, Al-Watan, Al-Madina, Asharq Al-Awsat, Sky News Arabia, Al Jazeera, Arab News and the BBC), and today's matches and the clubs' logos from 365Scores, or from ESPN when it cannot answer. 365Scores is sent the device's time zone, so kickoff times show in your time; nothing about you or your city is sent to it or to the other sources.</li>
   <li><b>The Holy Quran:</b> recitations are played from mp3quran.net's servers.</li>
   <li><b>Channels and YouTube videos:</b> if you choose an internet channel or a YouTube video, it plays from its source, and YouTube through its official player (youtube-nocookie.com).</li>
 </ul>
