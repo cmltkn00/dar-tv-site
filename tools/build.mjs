@@ -70,8 +70,13 @@ const T = {
         p: 'صور للوحة الجدار، ورسالة تظهر على الشاشة، وأذكار، ورابط مقطع يوتيوب. كل ذلك يمرّ داخل شبكة البيت مباشرة إلى التلفاز برمز ربط من أربعة أرقام، ولا يُرفع إلى أي خادم.',
         li: ['لا تطبيق على الجوال: تكفي الكاميرا والمتصفح', 'الجوال والتلفاز على شبكة Wi-Fi نفسها'],
         alt: 'شاشة الربط بالجوال: رمز QR ورمز من أربعة أرقام', phoneAlt: 'صفحة الإرسال على الجوال' },
+      { id: 'news', img: 'tv-news', k: 'الأخبار والمباريات', h: 'عناوين من صحف تختارها، ومباريات اليوم بشعارات الأندية',
+        p: 'اختر المصادر: عكاظ والوطن والمدينة والشرق الأوسط وسكاي نيوز عربية وغيرها، والدوريات من السعودي إلى أبطال أوروبا. النتائج تتحدث أثناء المباراة، والأخبار في بطاقة مستقلة عن مواقيت الصلاة.',
+        li: ['عشرة أشكال للعرض تختار منها في الإعدادات', 'أقسام: سياسة واقتصاد ورياضة ومباريات اليوم'],
+        alt: 'شكل «يوم المباراة»: مباراة جارية بشعاري الناديين والنتيجة، وتحتها بقية مباريات اليوم',
+        looks: [['look-cols', 'عمودان'], ['look-band', 'الشريط الزجاجي'], ['look-grid', 'شبكة الشعارات'], ['look-desk', 'مكتب المصادر']] },
       { id: 'look', img: 'tv-home-day', k: 'كما تحب', h: 'ليل دار، نهار دار، وما يظهر بجانب الساعة',
-        p: 'بجانب الساعة: المواقيت، أو الأخبار ومباريات اليوم فوق المواقيت، أو صور تتبدل، أو قناة، أو مقطع يوتيوب. صف لتطبيقاتك المفضلة يفتحها الريموت مباشرة، وتبديل تلقائي بين الفاتح والداكن عند الشروق والمغرب.',
+        p: 'بجانب الساعة: المواقيت، أو الأخبار ومباريات اليوم، أو صور تتبدل، أو قناة، أو مقطع يوتيوب. صف لتطبيقاتك المفضلة يفتحها الريموت مباشرة، وتبديل تلقائي بين الفاتح والداكن عند الشروق والمغرب.',
         li: ['خلفية بلون القالب أو بصورة', 'درجة الحرارة الحالية لمدينتك', 'العربية والإنجليزية'],
         alt: 'قالب نهار دار الفاتح للشاشة الرئيسية' },
     ],
@@ -138,8 +143,13 @@ const T = {
         p: 'Photos for the wall, a note shown on screen, adhkar and a YouTube link. All of it goes straight to the TV inside your home network with a four-digit pairing code, and is never uploaded to any server.',
         li: ['No phone app: the camera and the browser are enough', 'The phone and the TV on the same Wi-Fi'],
         alt: 'The phone pairing screen: a QR code and a four-digit code', phoneAlt: 'The send page on a phone' },
+      { id: 'news', img: 'tv-news', k: 'News and matches', h: 'Headlines from papers you choose, and today’s matches with the clubs’ logos',
+        p: 'Pick the sources, from the BBC and Arab News to Saudi papers in Arabic, and the leagues, from the Saudi Pro League to the Champions League. Scores update during the match, and the news sits in a card of its own, apart from the prayer times.',
+        li: ['Ten looks to choose from in the settings', 'Sections: politics, business, sport and today’s matches'],
+        alt: 'The Matchday look: a live match with both clubs’ logos and the score, today’s other matches under it',
+        looks: [['look-cols', 'Two columns'], ['look-band', 'Glass band'], ['look-grid', 'Logo grid'], ['look-desk', 'Source desk']] },
       { id: 'look', img: 'tv-home-day', k: 'Your way', h: 'Dar Night, Dar Day, and what sits beside the clock',
-        p: 'Beside the clock: the prayer times, the news and today’s matches above them, rotating photos, a channel or a YouTube video. A row of your favourite apps that the remote opens directly, and an automatic switch between light and dark at sunrise and sunset.',
+        p: 'Beside the clock: the prayer times, the news and today’s matches, rotating photos, a channel or a YouTube video. A row of your favourite apps that the remote opens directly, and an automatic switch between light and dark at sunrise and sunset.',
         li: ['A background in the theme’s colour or a photo', 'The current temperature in your city', 'Arabic and English'],
         alt: 'The light Dar Day theme of the home screen' },
     ],
@@ -251,6 +261,7 @@ function page(lang) {
       <figure class="feat-media${s.phone ? ' has-phone' : ''}">
         <div class="tv"><img src="${img(s.img)}" alt="${esc(s.alt)}" width="1600" height="900" loading="lazy" decoding="async"></div>
         ${s.phone ? `<div class="phone"><img src="${img(s.phone)}" alt="${esc(s.phoneAlt)}" width="540" height="960" loading="lazy" decoding="async"></div>` : ''}
+        ${s.looks ? `<ul class="looks">${s.looks.map(([n, l]) => `<li><img src="${img(n)}" alt="" width="800" height="450" loading="lazy" decoding="async"><span>${l}</span></li>`).join('')}</ul>` : ''}
       </figure>
     </div>
   </section>`).join('');
