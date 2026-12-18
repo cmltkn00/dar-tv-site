@@ -70,8 +70,8 @@ const T = {
         p: 'صور للوحة الجدار، ورسالة تظهر على الشاشة، وأذكار، ورابط مقطع يوتيوب. كل ذلك يمرّ داخل شبكة البيت مباشرة إلى التلفاز برمز ربط من أربعة أرقام، ولا يُرفع إلى أي خادم.',
         li: ['لا تطبيق على الجوال: تكفي الكاميرا والمتصفح', 'الجوال والتلفاز على شبكة Wi-Fi نفسها'],
         alt: 'شاشة الربط بالجوال: رمز QR ورمز من أربعة أرقام', phoneAlt: 'صفحة الإرسال على الجوال' },
-      { id: 'news', img: 'tv-news', k: 'الأخبار والمباريات', h: 'عناوين من صحف تختارها، ومباريات اليوم بشعارات الأندية',
-        p: 'اختر المصادر: العربية والحدث والإخبارية والشرق وعكاظ والوطن والمدينة وسكاي نيوز عربية وغيرها، وبجانب كل عنوان شعار مصدره. واختر الدوريات والكؤوس، من الدوري السعودي وكأس الملك وكأس السوبر إلى أبطال أوروبا. النتائج تتحدث أثناء المباراة، والأخبار في بطاقة مستقلة عن مواقيت الصلاة.',
+      { id: 'news', img: 'tv-news', k: 'الأخبار والمباريات', h: 'عناوين من مصادر تختارها، ومباريات اليوم بشعارات الأندية',
+        p: 'اختر المصادر: العربية والحدث والإخبارية والشرق وCNBC عربية وسكاي نيوز عربية وغيرها، وبجانب كل عنوان شعار مصدره. واختر الدوريات والكؤوس، من الدوري السعودي وكأس الملك وكأس السوبر إلى أبطال أوروبا. النتائج تتحدث أثناء المباراة، والأخبار في بطاقة مستقلة عن مواقيت الصلاة.',
         li: ['ستة أشكال للعرض، ومعها إن شئت شريط أخبار متحرك أسفل الشاشة يمرّ على كل أخبار اليوم بعشر سرعات', 'المباريات وحدها في الشكل والأخبار في الشريط، إن شئت', 'أقسام: سياسة واقتصاد ورياضة ومباريات اليوم'],
         alt: 'مباريات اليوم في قائمة: شعار كل نادٍ ثم اسمه، وموعد كل مباراة بينهما، مقسمة حسب الدوري والكأس',
         looks: [['look-crawl', 'شريط متحرك'], ['look-mo', 'المباريات فقط'], ['look-tiles', 'بطاقات'], ['look-grid', 'شبكة الشعارات']] },
@@ -87,7 +87,7 @@ const T = {
       ['temp', 'درجة الحرارة', 'الحالية لمدينتك، ويمكن إخفاؤها.'],
       ['grid', 'صف التطبيقات', 'ثبّت ما تستخدمه كثيرًا، وزر لقنوات التلفاز، وزر «التطبيقات» يعرض كل تطبيقات الجهاز لتفتح أيًّا منها.'],
       ['moon', 'شاشة توقف', 'اجعل «دار» شاشة التوقف حين يُترك التلفاز.'],
-      ['globe', 'الأخبار والمباريات', 'عناوين من مصادر تختارها، منها عكاظ والوطن والمدينة، ومباريات اليوم والكؤوس بشعارات الأندية الرسمية، في ستة أشكال ومعها شريط متحرك إن شئت.'],
+      ['globe', 'الأخبار والمباريات', 'عناوين من مصادر تختارها، منها العربية والإخبارية وCNBC عربية، ومباريات اليوم والكؤوس بشعارات الأندية الرسمية، في ستة أشكال ومعها شريط متحرك إن شئت.'],
       ['shield', 'بلا حساب ولا إعلانات', 'صورك ورسائلك تبقى في التلفاز.'],
     ],
     insK: 'التثبيت', insH: 'ثلاث طرق لتثبيت «دار»',
@@ -144,8 +144,8 @@ const T = {
         p: 'Photos for the wall, a note shown on screen, adhkar and a YouTube link. All of it goes straight to the TV inside your home network with a four-digit pairing code, and is never uploaded to any server.',
         li: ['No phone app: the camera and the browser are enough', 'The phone and the TV on the same Wi-Fi'],
         alt: 'The phone pairing screen: a QR code and a four-digit code', phoneAlt: 'The send page on a phone' },
-      { id: 'news', img: 'tv-news', k: 'News and matches', h: 'Headlines from papers you choose, and today’s matches with the clubs’ logos',
-        p: 'Pick the sources, from the BBC and Arab News to Al Arabiya, Al Ekhbariya and Saudi papers in Arabic, each headline with its source’s logo beside it. Pick the leagues and cups, from the Saudi Pro League, the King’s Cup and the super cups to the Champions League. Scores update during the match, and the news sits in a card of its own, apart from the prayer times.',
+      { id: 'news', img: 'tv-news', k: 'News and matches', h: 'Headlines from sources you choose, and today’s matches with the clubs’ logos',
+        p: 'Pick the sources, from the BBC, CNBC and Arab News to Al Arabiya, Al Ekhbariya and CNBC Arabia in Arabic, each headline with its source’s logo beside it. Pick the leagues and cups, from the Saudi Pro League, the King’s Cup and the super cups to the Champions League. Scores update during the match, and the news sits in a card of its own, apart from the prayer times.',
         li: ['Six looks, and with any of them, if you like, a news crawl along the bottom of the screen that runs through all of the day’s news at ten speeds', 'The matches alone in the look and the news in the crawl, if you like', 'Sections: politics, business, sport and today’s matches'],
         alt: 'Today’s matches in a list: each club’s logo then its name, each match’s kick-off time between them, grouped by league and cup',
         looks: [['look-crawl', 'News crawl'], ['look-mo', 'Matches only'], ['look-tiles', 'Cards'], ['look-grid', 'Logo grid']] },
@@ -161,7 +161,7 @@ const T = {
       ['temp', 'Temperature', 'The current reading for your city, and it can be hidden.'],
       ['grid', 'Apps row', 'Pin what you use most, plus a key for the TV’s channels and an “Apps” key that lists every app on the TV to open any of them.'],
       ['moon', 'Screensaver', 'Make Dar the screensaver when the TV sits idle.'],
-      ['globe', 'News and matches', 'Headlines from sources you choose, Saudi papers among them, and today’s matches and cups with the clubs’ official logos, in six looks, with a news crawl if you like.'],
+      ['globe', 'News and matches', 'Headlines from sources you choose, Al Arabiya, CNBC and the BBC among them, and today’s matches and cups with the clubs’ official logos, in six looks, with a news crawl if you like.'],
       ['shield', 'No account, no ads', 'Your photos and notes stay on the TV.'],
     ],
     insK: 'Install', insH: 'Three ways to install Dar',
@@ -371,7 +371,7 @@ const PRIV = {
 <ul>
   <li><b>درجة الحرارة:</b> يرسل التلفاز إحداثيات المدينة المختارة (لا موقع الجهاز) إلى خدمة الطقس Open-Meteo لعرض درجة الحرارة الحالية. يمكن إيقاف ذلك من الإعدادات.</li>
   <li><b>مواقيت الصلاة في السعودية:</b> يرسل التلفاز إحداثيات المدينة المختارة (لا موقع الجهاز) إلى خادم تقويم أم القرى الرسمي التابع لمدينة الملك عبدالعزيز للعلوم والتقنية، مرة واحدة في السنة، ليجلب مواقيت السنة ويحفظها.</li>
-  <li><b>الأخبار والمباريات:</b> إن اخترت «الأخبار والمواقيت» بجانب الساعة، يجلب التلفاز عناوين الأخبار من المصادر التي تختارها في الإعدادات (مثل العربية والحدث والإخبارية والشرق للأخبار وعكاظ والوطن والمدينة وسكاي نيوز عربية والجزيرة نت وBBC)، وعناوين العربية والحدث والإخبارية تأتي عبر بحث أخبار Google (Google News) في مواقعها، ومباريات اليوم وشعارات الأندية من 365Scores، ومن ESPN إن تعذّر، وشعار كل مصدر من موقعه الرسمي (وشعارات بعض المصادر، مثل BBC والعربية والجزيرة نت، محفوظة في التطبيق نفسه). يُرسل إلى 365Scores المنطقة الزمنية للجهاز ليعرض مواعيد المباريات بتوقيتك، ولا يُرسل إليها ولا إلى Google ولا إلى المصادر الأخرى شيء عنك ولا عن مدينتك.</li>
+  <li><b>الأخبار والمباريات:</b> إن اخترت «الأخبار والمواقيت» بجانب الساعة، يجلب التلفاز عناوين الأخبار من المصادر التي تختارها في الإعدادات (مثل العربية والحدث والإخبارية والشرق للأخبار وCNBC عربية وسكاي نيوز عربية والجزيرة نت وBBC وCNBC)، وعناوين العربية والحدث والإخبارية وCNBC عربية وCNBC تأتي عبر بحث أخبار Google (Google News) في مواقعها، ومباريات اليوم وشعارات الأندية من 365Scores، ومن ESPN إن تعذّر، وشعار كل مصدر من موقعه الرسمي (وشعارات بعض المصادر، مثل BBC والعربية والجزيرة نت وCNBC، محفوظة في التطبيق نفسه). يُرسل إلى 365Scores المنطقة الزمنية للجهاز ليعرض مواعيد المباريات بتوقيتك، ولا يُرسل إليها ولا إلى Google ولا إلى المصادر الأخرى شيء عنك ولا عن مدينتك.</li>
   <li><b>القرآن الكريم:</b> تُشغَّل التلاوات من خوادم mp3quran.net.</li>
   <li><b>القنوات ومقاطع يوتيوب:</b> إن اخترت قناة من الإنترنت أو مقطع يوتيوب، يُشغَّل من مصدره، ويوتيوب عبر مشغّله الرسمي (youtube-nocookie.com).</li>
 </ul>
@@ -403,7 +403,7 @@ const PRIV = {
 <ul>
   <li><b>Temperature:</b> the TV sends the coordinates of the chosen city (not the device's location) to the Open-Meteo weather service to show the current temperature. This can be turned off in the settings.</li>
   <li><b>Prayer times in Saudi Arabia:</b> once a year, the TV sends the coordinates of the chosen city (not the device's location) to the server of the official Umm al-Qura calendar, run by King Abdulaziz City for Science and Technology (KACST), to fetch the year's times and keep them.</li>
-  <li><b>News and matches:</b> if you choose «News and prayer times» beside the clock, the TV fetches headlines from the sources you choose in the settings (such as Al Arabiya, Al Hadath, Al Ekhbariya, Asharq News, Okaz, Al-Watan, Al-Madina, Sky News Arabia, Al Jazeera, Arab News and the BBC); the Al Arabiya, Al Hadath and Al Ekhbariya headlines come through a Google News search of their websites. It fetches today's matches and the clubs' logos from 365Scores, or from ESPN when it cannot answer, and each source's logo from its own website (some sources' logos, such as the BBC's, Al Arabiya's and Al Jazeera's, are kept in the app itself). 365Scores is sent the device's time zone, so kickoff times show in your time; nothing about you or your city is sent to it, to Google or to the other sources.</li>
+  <li><b>News and matches:</b> if you choose «News and prayer times» beside the clock, the TV fetches headlines from the sources you choose in the settings (such as Al Arabiya, Al Hadath, Al Ekhbariya, Asharq News, CNBC Arabia, Sky News Arabia, Al Jazeera, Arab News, the BBC and CNBC); the Al Arabiya, Al Hadath, Al Ekhbariya, CNBC Arabia and CNBC headlines come through a Google News search of their websites. It fetches today's matches and the clubs' logos from 365Scores, or from ESPN when it cannot answer, and each source's logo from its own website (some sources' logos, such as the BBC's, Al Arabiya's, Al Jazeera's and CNBC's, are kept in the app itself). 365Scores is sent the device's time zone, so kickoff times show in your time; nothing about you or your city is sent to it, to Google or to the other sources.</li>
   <li><b>The Holy Quran:</b> recitations are played from mp3quran.net's servers.</li>
   <li><b>Channels and YouTube videos:</b> if you choose an internet channel or a YouTube video, it plays from its source, and YouTube through its official player (youtube-nocookie.com).</li>
 </ul>
