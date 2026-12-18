@@ -357,7 +357,7 @@ ${footer(t, a)}
 // The privacy policy: both languages on one page, the URL given to Google Play.
 const PRIV = {
   ar: `<h1>سياسة الخصوصية لتطبيق «دار»</h1>
-<p class="date">آخر تحديث: 17 ديسمبر 2026</p>
+<p class="date">آخر تحديث: 18 ديسمبر 2026</p>
 <p>«دار» تطبيق لأجهزة التلفاز بنظام Android TV، يعرض الساعة والتاريخ ومواقيت الصلاة والأذكار والقرآن الكريم وخلفيات الشاشة. توضح هذه الصفحة ما يتعامل معه التطبيق من بيانات.</p>
 <h2>ما لا نجمعه</h2>
 <ul>
@@ -389,7 +389,7 @@ const PRIV = {
 <h2>التواصل</h2>
 <p>لأي سؤال عن الخصوصية: <a href="mailto:${MAIL}">${MAIL}</a></p>`,
   en: `<h1>Privacy Policy for Dar</h1>
-<p class="date">Last updated: 17 December 2026</p>
+<p class="date">Last updated: 18 December 2026</p>
 <p>Dar is an Android TV app that shows the clock and dates, prayer times, adhkar, the Holy Quran and screen backgrounds. This page explains what data the app handles.</p>
 <h2>What we do not collect</h2>
 <ul>
