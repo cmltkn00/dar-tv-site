@@ -55,7 +55,7 @@ const T = {
     tourK: 'جولة في التطبيق',
     tour: [
       { id: 'prayer', img: 'tv-settings', k: 'مواقيت الصلاة', h: 'الصلاة القادمة أمام عينك، والأذان لا يفوتك',
-        p: 'في مدن السعودية تُعرض مواقيت تقويم أم القرى الرسمي كما هي، ويحفظها التلفاز لسنة كاملة. وفي بقية مدن العالم تُحسب داخل التلفاز، فتعمل بلا إنترنت. عدّ تنازلي للصلاة القادمة، وتنبيه قبل الأذان بالمدة التي تختارها، ثم يُرفع الأذان بأحد أربعة أصوات، وللفجر أذانه بأحد ثلاثة أصوات، وتتوقف التلاوة ويُكتم البث حتى ينتهي.',
+        p: 'في مدن السعودية تُعرض مواقيت تقويم أم القرى الرسمي كما هي، ويحفظها التلفاز لسنة كاملة. وفي بقية مدن العالم تُحسب داخل التلفاز، فتعمل بلا إنترنت. عدّ تنازلي للصلاة القادمة، وتنبيه قبل الأذان بالمدة التي تختارها، ثم يُرفع الأذان بأحد أربعة أصوات، وللفجر أذانه بأحد ثلاثة أصوات، حتى والتلفاز على تطبيق آخر: يتوقف صوت ذلك التطبيق حتى ينتهي الأذان ثم يعود.',
         li: ['أم القرى، ورابطة العالم الإسلامي، والهيئة المصرية، والكويت، وقطر، ودبي، وكراتشي، وأمريكا الشمالية', 'العصر على مذهب الجمهور أو الحنفي، وتعديل يدوي بالدقائق', 'التاريخ الهجري بجانب الميلادي'],
         alt: 'إعدادات مواقيت الصلاة في دار: أم القرى وحساب العصر والتعديل اليدوي ومواقيت اليوم' },
       { id: 'quran', img: 'tv-quran', k: 'القرآن الكريم', h: 'المصحف كاملًا بأصوات ستين قارئًا وقراءة',
@@ -129,7 +129,7 @@ const T = {
     tourK: 'A tour of the app',
     tour: [
       { id: 'prayer', img: 'tv-settings', k: 'Prayer times', h: 'The next prayer in view, and never a missed adhan',
-        p: 'In Saudi cities the times are the official Umm al-Qura calendar’s own, kept on the TV for a whole year. Anywhere else in the world they are calculated on the TV, so they work offline. A countdown to the next prayer, an alert before the adhan as early as you choose, then the adhan itself in one of four voices, with one of three for Fajr; the recitation pauses and channels go quiet until it ends.',
+        p: 'In Saudi cities the times are the official Umm al-Qura calendar’s own, kept on the TV for a whole year. Anywhere else in the world they are calculated on the TV, so they work offline. A countdown to the next prayer, an alert before the adhan as early as you choose, then the adhan itself in one of four voices, with one of three for Fajr, even while the TV is on another app: its sound pauses until the adhan ends, then comes back.',
         li: ['Umm al-Qura, Muslim World League, Egyptian, Kuwait, Qatar, Dubai, Karachi and ISNA', 'Asr by the majority or Hanafi school, with a manual adjustment in minutes', 'The Hijri date beside the Gregorian one'],
         alt: 'Dar\u2019s prayer times settings: the method, Asr, the manual adjustment and today\u2019s times' },
       { id: 'quran', img: 'tv-quran', k: 'The Holy Quran', h: 'The whole Quran in sixty reciters’ voices',
@@ -357,7 +357,7 @@ ${footer(t, a)}
 // The privacy policy: both languages on one page, the URL given to Google Play.
 const PRIV = {
   ar: `<h1>سياسة الخصوصية لتطبيق «دار»</h1>
-<p class="date">آخر تحديث: 18 ديسمبر 2026</p>
+<p class="date">آخر تحديث: 27 ديسمبر 2026</p>
 <p>«دار» تطبيق لأجهزة التلفاز بنظام Android TV، يعرض الساعة والتاريخ ومواقيت الصلاة والأذكار والقرآن الكريم وخلفيات الشاشة. توضح هذه الصفحة ما يتعامل معه التطبيق من بيانات.</p>
 <h2>ما لا نجمعه</h2>
 <ul>
@@ -381,6 +381,8 @@ const PRIV = {
   <li><b>الإنترنت والشبكة:</b> للخدمات أعلاه، وليستقبل التلفاز ما يُرسل من الجوال داخل شبكة البيت.</li>
   <li><b>قائمة قنوات التلفاز:</b> فقط إن اخترت عرض قناة من مداخل التلفاز بجانب الساعة. تُستخدم داخل التلفاز ولا تُرسل لأي جهة.</li>
   <li><b>التطبيقات المثبّتة:</b> ليختار المستخدم تطبيقات يثبّتها في صف التطبيقات، أو يفتح أيًّا منها من زر «التطبيقات». لا تُرسل القائمة لأي جهة.</li>
+  <li><b>المنبّهات والتشغيل في الخلفية:</b> ليُرفع الأذان في وقت كل صلاة حتى والتلفاز على تطبيق آخر. تُحفظ مواقيت الأيام القادمة داخل التلفاز، ويعمل التشغيل في الخلفية مدة الأذان فقط.</li>
+  <li><b>التشغيل عند بدء التلفاز والظهور فوق التطبيقات:</b> فقط إن فعّلت «افتح دار عند تشغيل التلفاز» وسمحت به من إعدادات التلفاز.</li>
 </ul>
 <h2>الأطفال</h2>
 <p>التطبيق غير موجّه للأطفال، ولا يجمع بيانات من أي مستخدم.</p>
@@ -389,7 +391,7 @@ const PRIV = {
 <h2>التواصل</h2>
 <p>لأي سؤال عن الخصوصية: <a href="mailto:${MAIL}">${MAIL}</a></p>`,
   en: `<h1>Privacy Policy for Dar</h1>
-<p class="date">Last updated: 18 December 2026</p>
+<p class="date">Last updated: 27 December 2026</p>
 <p>Dar is an Android TV app that shows the clock and dates, prayer times, adhkar, the Holy Quran and screen backgrounds. This page explains what data the app handles.</p>
 <h2>What we do not collect</h2>
 <ul>
@@ -413,6 +415,8 @@ const PRIV = {
   <li><b>Internet and network:</b> for the services above, and so the TV can receive what a phone sends inside the home network.</li>
   <li><b>The TV's channel list:</b> only if you choose to show one of the TV's inputs beside the clock. It is used on the TV and sent nowhere.</li>
   <li><b>Installed apps:</b> so you can pick apps to pin in the apps row, or open any of them from the “Apps” key. The list is sent nowhere.</li>
+  <li><b>Alarms and background playback:</b> so the adhan sounds at each prayer time even while the TV is on another app. The coming days’ times are kept on the TV, and background playback runs only for the adhan.</li>
+  <li><b>Starting with the TV and showing over other apps:</b> only if you turn on “Open Dar when the TV turns on” and allow it in the TV’s settings.</li>
 </ul>
 <h2>Children</h2>
 <p>The app is not directed at children and collects no data from any user.</p>
