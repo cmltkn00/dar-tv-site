@@ -80,6 +80,10 @@ const T = {
         li: ['خلفية بلون القالب، أو بمنظر طبيعي من صور التطبيق بدقة 4K، أو بصورة من صورك', 'درجة الحرارة الحالية لمدينتك', 'العربية والإنجليزية'],
         alt: 'الشاشة الرئيسية وخلفها بحيرة وجبال، والساعة ومواقيت الصلاة فوقها',
         looks: [['look-night', 'ليل دار'], ['look-day', 'نهار دار'], ['look-sunset', 'خلفية: غروب'], ['look-valley', 'خلفية: وادٍ أخضر']] },
+      { id: 'about', img: 'tv-about', k: 'عن التطبيق', h: 'كل ما تحتاج معرفته عن «دار» في صفحة واحدة',
+        p: 'في الإعدادات ← «عن التطبيق»: رقم النسخة التي عندك، ووصف قصير لما يفعله التطبيق، ووعود الخصوصية، ورمز QR يفتح هذا الموقع بكاميرا الجوال.',
+        li: ['رقم النسخة، لتعرف إن كان عندك تحديث', 'بلا حساب ولا إعلانات ولا تتبّع', 'عنوان سياسة الخصوصية وبريد التواصل'],
+        alt: 'صفحة «عن التطبيق» في إعدادات دار: الشعار ورقم النسخة ووصف التطبيق ووعود الخصوصية' },
     ],
     moreH: 'وأشياء صغيرة تصنع الفرق',
     more: [
@@ -155,6 +159,10 @@ const T = {
         li: ['A background in the theme’s colour, a 4K landscape from the app’s own pictures, or one of your photos', 'The current temperature in your city', 'Arabic and English'],
         alt: 'The home screen over a mountain lake, the clock and the prayer times on top',
         looks: [['look-night', 'Dar Night'], ['look-day', 'Dar Day'], ['look-sunset', 'Background: sunset'], ['look-valley', 'Background: green valley']] },
+      { id: 'about', img: 'tv-about', k: 'About', h: 'All about Dar on one page',
+        p: 'In Settings → About: the version you have, a short note on what the app does, its privacy promises, and a QR code that opens this site with your phone’s camera.',
+        li: ['The version number, so you know if there is an update', 'No account, no ads, no tracking', 'The privacy policy’s address and the contact e-mail'],
+        alt: 'The About page in Dar’s settings: the logo, the version, what the app does and its privacy promises' },
     ],
     moreH: 'And the small things that make the difference',
     more: [
