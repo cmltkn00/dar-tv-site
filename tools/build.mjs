@@ -110,7 +110,7 @@ const T = {
       ['الجوال لا يفتح صفحة الإرسال', 'تأكد أن الجوال والتلفاز على شبكة Wi-Fi نفسها، وأن الجوال ليس على بيانات الجوال.'],
       ['ظهرت رسالة «تعذّر تشغيل السورة»', 'تأكد من اتصال التلفاز بالإنترنت، أو جرّب قارئًا آخر؛ السور غير المتوفرة بصوت قارئ تظهر باهتة.'],
       ['هل يعمل على الجوال أو التابلت؟', 'لا، «دار» مصمم لشاشة التلفاز والريموت. الجوال يُستخدم فقط للإرسال إلى التلفاز.'],
-      ['كيف أعرف نسخة «دار» التي عندي؟', 'من الإعدادات ← «عن التطبيق»: فيها رقم النسخة، ورمز QR يفتح هذا الموقع بكاميرا الجوال، وعنوان سياسة الخصوصية وبريد التواصل. وآخر نسخة دائمًا في زر التحميل أعلى هذه الصفحة.'],
+      ['كيف أعرف نسخة «دار» التي عندي؟', 'من الإعدادات ← «عن التطبيق»: فيها رقم النسخة، ورمز QR يفتح هذا الموقع بكاميرا الجوال، وعنوان سياسة الخصوصية وبريد التواصل. وإن صدرت نسخة أحدث تظهر نقطة على زر الإعدادات وسطر «تحديث جديد متاح» أعلى الصفحة، وآخر نسخة دائمًا في زر التحميل أعلى هذه الصفحة.'],
       ['هل يجمع التطبيق بياناتي؟', 'لا. لا حساب ولا إعلانات ولا أدوات تتبّع، وما ترسله من الجوال يبقى في التلفاز. التفاصيل في سياسة الخصوصية.'],
     ],
     conK: 'تواصل معنا', conH: 'سؤال، أو اقتراح، أو مشكلة؟', conP: 'اكتب لنا، ونرد عليك في أقرب وقت.',
@@ -189,7 +189,7 @@ const T = {
       ['My phone won’t open the send page', 'Make sure the phone and the TV are on the same Wi-Fi, and that the phone isn’t on mobile data.'],
       ['I see “Couldn’t play the surah”', 'Check the TV’s internet connection, or try another reciter; surahs a reciter lacks are shown dimmed.'],
       ['Does it work on phones or tablets?', 'No, Dar is made for the TV screen and the remote. The phone is only used to send things to the TV.'],
-      ['How do I find which version of Dar I have?', 'In Settings → About: it shows the version number, a QR code that opens this site with your phone’s camera, the privacy policy’s address and the contact e-mail. The latest version is always behind the download button at the top of this page.'],
+      ['How do I find which version of Dar I have?', 'In Settings → About: it shows the version number, a QR code that opens this site with your phone’s camera, the privacy policy’s address and the contact e-mail. When a newer version is out, a dot shows on the settings button and an «update available» line at the top of the page; the latest version is always behind the download button at the top of this page.'],
       ['Does the app collect my data?', 'No. No account, no ads, no tracking, and what you send from the phone stays on the TV. The details are in the privacy policy.'],
     ],
     conK: 'Contact', conH: 'A question, an idea or a problem?', conP: 'Write to us and we’ll get back to you soon.',
@@ -367,7 +367,7 @@ ${footer(t, a)}
 // The privacy policy: both languages on one page, the URL given to Google Play.
 const PRIV = {
   ar: `<h1>سياسة الخصوصية لتطبيق «دار»</h1>
-<p class="date">آخر تحديث: 27 ديسمبر 2026</p>
+<p class="date">آخر تحديث: 30 ديسمبر 2026</p>
 <p>«دار» تطبيق لأجهزة التلفاز بنظام Android TV، يعرض الساعة والتاريخ ومواقيت الصلاة والأذكار والقرآن الكريم وخلفيات الشاشة. توضح هذه الصفحة ما يتعامل معه التطبيق من بيانات.</p>
 <h2>ما لا نجمعه</h2>
 <ul>
@@ -383,6 +383,7 @@ const PRIV = {
   <li><b>مواقيت الصلاة في السعودية:</b> يرسل التلفاز إحداثيات المدينة المختارة (لا موقع الجهاز) إلى خادم تقويم أم القرى الرسمي التابع لمدينة الملك عبدالعزيز للعلوم والتقنية، مرة واحدة في السنة، ليجلب مواقيت السنة ويحفظها.</li>
   <li><b>الأخبار والمباريات:</b> إن اخترت «الأخبار والمواقيت» بجانب الساعة، يجلب التلفاز عناوين الأخبار من المصادر التي تختارها في الإعدادات (مثل العربية والحدث والإخبارية والشرق للأخبار وCNBC عربية وسكاي نيوز عربية والجزيرة نت وBBC وCNBC)، وعناوين العربية والحدث والإخبارية وCNBC عربية وCNBC تأتي عبر بحث أخبار Google (Google News) في مواقعها، ومباريات اليوم وشعارات الأندية من 365Scores، ومن ESPN إن تعذّر، وشعار كل مصدر من موقعه الرسمي (وشعارات بعض المصادر، مثل BBC والعربية والجزيرة نت وCNBC، محفوظة في التطبيق نفسه). يُرسل إلى 365Scores المنطقة الزمنية للجهاز ليعرض مواعيد المباريات بتوقيتك، ولا يُرسل إليها ولا إلى Google ولا إلى المصادر الأخرى شيء عنك ولا عن مدينتك.</li>
   <li><b>القرآن الكريم:</b> تُشغَّل التلاوات من خوادم mp3quran.net.</li>
+  <li><b>التحديثات:</b> النسخة المحمّلة من هذا الموقع تسأل GitHub مرة في اليوم عن رقم آخر نسخة من «دار»، لتنبّهك في الإعدادات ← «عن التطبيق» إن صدر تحديث. لا يُرسل في هذا الطلب شيء عنك ولا عن جهازك ولا عن مدينتك. نسخة Google Play لا تفعل ذلك، لأن المتجر يحدّثها بنفسه.</li>
   <li><b>القنوات ومقاطع يوتيوب:</b> إن اخترت قناة من الإنترنت أو مقطع يوتيوب، يُشغَّل من مصدره، ويوتيوب عبر مشغّله الرسمي (youtube-nocookie.com).</li>
 </ul>
 <p>هذه الخدمات تتلقى عنوان IP الخاص بالاتصال كأي موقع على الإنترنت، وتخضع لسياسات الخصوصية الخاصة بها.</p>
@@ -401,7 +402,7 @@ const PRIV = {
 <h2>التواصل</h2>
 <p>لأي سؤال عن الخصوصية: <a href="mailto:${MAIL}">${MAIL}</a></p>`,
   en: `<h1>Privacy Policy for Dar</h1>
-<p class="date">Last updated: 27 December 2026</p>
+<p class="date">Last updated: 30 December 2026</p>
 <p>Dar is an Android TV app that shows the clock and dates, prayer times, adhkar, the Holy Quran and screen backgrounds. This page explains what data the app handles.</p>
 <h2>What we do not collect</h2>
 <ul>
@@ -417,6 +418,7 @@ const PRIV = {
   <li><b>Prayer times in Saudi Arabia:</b> once a year, the TV sends the coordinates of the chosen city (not the device's location) to the server of the official Umm al-Qura calendar, run by King Abdulaziz City for Science and Technology (KACST), to fetch the year's times and keep them.</li>
   <li><b>News and matches:</b> if you choose «News and prayer times» beside the clock, the TV fetches headlines from the sources you choose in the settings (such as Al Arabiya, Al Hadath, Al Ekhbariya, Asharq News, CNBC Arabia, Sky News Arabia, Al Jazeera, Arab News, the BBC and CNBC); the Al Arabiya, Al Hadath, Al Ekhbariya, CNBC Arabia and CNBC headlines come through a Google News search of their websites. It fetches today's matches and the clubs' logos from 365Scores, or from ESPN when it cannot answer, and each source's logo from its own website (some sources' logos, such as the BBC's, Al Arabiya's, Al Jazeera's and CNBC's, are kept in the app itself). 365Scores is sent the device's time zone, so kickoff times show in your time; nothing about you or your city is sent to it, to Google or to the other sources.</li>
   <li><b>The Holy Quran:</b> recitations are played from mp3quran.net's servers.</li>
+  <li><b>Updates:</b> the version downloaded from this website asks GitHub once a day for the number of Dar's latest version, to let you know in Settings → About when an update is out. Nothing about you, your device or your city is sent with it. The Google Play version doesn't do this, as the store updates it itself.</li>
   <li><b>Channels and YouTube videos:</b> if you choose an internet channel or a YouTube video, it plays from its source, and YouTube through its official player (youtube-nocookie.com).</li>
 </ul>
 <p>These services receive the connection's IP address, as any website does, and are subject to their own privacy policies.</p>
