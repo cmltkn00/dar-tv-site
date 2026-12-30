@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://cmltkn00.github.io/dar-tv-site/';
-const APK = 'https://github.com/cmltkn00/dar-tv-site/releases/latest/download/dar-tv.apk';
+const APK = 'https://github.com/cmltkn00/dar-tv-site/releases/latest/download/dar-tv-site.apk';
 const SHORT = 'cmltkn00.github.io/dar-tv-site/apk';
 const CODE = '4261582'; // the Downloader code (AFTVnews URL shortener, aftv.news/4261582) → releases/latest/download/dar-tv.apk
 const MAIL = 'dar.tv.app@gmail.com';
@@ -98,7 +98,7 @@ const T = {
     ins: [
       ['play', 'من Google Play', 'ابحث عن «دار» في متجر التلفاز وثبّته. <b>قريبًا.</b>'],
       ['link', 'بتطبيق Downloader', `ثبّت Downloader من متجر التلفاز، واسمح له بالتثبيت من مصادر غير معروفة، ثم اكتب فيه الرمز:<code dir="ltr" class="code">${CODE}</code><small>أو الرابط <span dir="ltr">${SHORT}</span></small>`],
-      ['usb', 'بذاكرة USB', 'حمّل <b>dar-tv.apk</b> من الزر أدناه، وانسخه إلى ذاكرة USB، ثم افتحه من مدير الملفات في التلفاز.'],
+      ['usb', 'بذاكرة USB', 'حمّل <b>dar-tv-site.apk</b> من الزر أدناه، وانسخه إلى ذاكرة USB، ثم افتحه من مدير الملفات في التلفاز.'],
     ],
     insNote: 'بعد التثبيت افتح «دار» من قائمة التطبيقات، واختر مدينتك من الإعدادات ← الموقع. يعمل على Android TV وGoogle TV من الإصدار 7.0 فما فوق.',
     remK: 'الريموت', remH: 'كل شيء بخمسة أزرار',
@@ -177,7 +177,7 @@ const T = {
     ins: [
       ['play', 'From Google Play', 'Search for “Dar” in the TV’s store and install it. <b>Coming soon.</b>'],
       ['link', 'With the Downloader app', `Install Downloader from the TV’s store, allow it to install unknown apps, then type in it the code:<code dir="ltr" class="code">${CODE}</code><small>or the link <span dir="ltr">${SHORT}</span></small>`],
-      ['usb', 'With a USB stick', 'Download <b>dar-tv.apk</b> with the button below, copy it to a USB stick, then open it from the TV’s file manager.'],
+      ['usb', 'With a USB stick', 'Download <b>dar-tv-site.apk</b> with the button below, copy it to a USB stick, then open it from the TV’s file manager.'],
     ],
     insNote: 'After installing, open Dar from the apps list and choose your city in Settings → Location. It runs on Android TV and Google TV 7.0 and later.',
     remK: 'The remote', remH: 'Everything with five keys',
@@ -466,7 +466,7 @@ function apk() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dar-tv.apk</title>
+<title>dar-tv-site.apk</title>
 <meta name="robots" content="noindex">
 ${SEC}
 <link rel="stylesheet" href="../assets/site.css">
@@ -474,8 +474,8 @@ ${SEC}
 <link rel="canonical" href="${APK}">
 </head>
 <body class="doc center">
-<p>جارٍ تنزيل «دار»… <a href="${APK}">dar-tv.apk</a></p>
-<p lang="en" dir="ltr">Downloading Dar… <a href="${APK}">dar-tv.apk</a></p>
+<p>جارٍ تنزيل «دار»… <a href="${APK}">dar-tv-site.apk</a></p>
+<p lang="en" dir="ltr">Downloading Dar… <a href="${APK}">dar-tv-site.apk</a></p>
 </body>
 </html>
 `;
